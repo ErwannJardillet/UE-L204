@@ -1,0 +1,5 @@
+# Identifiants MySQL personnels : ne pas pousser
+.env
+
+# Mots de passe en clair des comptes de test : ne pas pousser
+docs/comptes_test.md
