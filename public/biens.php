@@ -1,4 +1,5 @@
 <?php
+session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
 // Types présents en base, pour remplir le menu déroulant (requête préparée)

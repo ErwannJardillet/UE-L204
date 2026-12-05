@@ -1,4 +1,5 @@
 <?php
+session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
 $types_biens = ["maison", "appartement", "duplex", "loft", "studio"];

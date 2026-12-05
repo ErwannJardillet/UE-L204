@@ -1,4 +1,5 @@
 <?php
+session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
 // Deux biens pris au hasard en base pour la section "Biens à la une"
