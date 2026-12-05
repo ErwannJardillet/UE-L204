@@ -46,21 +46,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="css/style_gestion.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/test.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <img src="img/logo.png">
-        <nav>
-            <ul>
-                <li><a href="">Accueil</a></li>
-                <li><a href="biens.php">Biens</a></li>
-                <li class="actuel"><a href="gestion.php">Gestion</a></li>
-                <li><a href="">Mon compte</a></li>
-                <li class="deconnexion"><a href=""><i class="fa-solid fa-power-off"></i>Déconnexion</a></li>
-            </ul>
-        </nav>
+    <header class="entete">
+        <div class="conteneur entete-contenu">
+            <a href="index.php" class="logo">Agence Immobilière</a>
+            <nav aria-label="Navigation principale">
+                <a href="index.php">Accueil</a>
+                <a href="biens.php">Biens</a>
+                <a href="gestion.php" class="actif" aria-current="page">Gestion</a>
+                <a href="deconnexion.php" class="bouton-contour">
+                <svg class="icone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-power preview-icon"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                Deconnexion
+            </a>
+            </nav>
+        </div>
     </header>
     <main>
         <section class="hero_header">
@@ -140,9 +143,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </section>
     </main>
-    <footer>
-        <p>Agence Immobilière</p>
-        <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
+    <footer class="pied">
+        <div class="conteneur pied-contenu">
+            <p class="logo">Agence Immobilière</p>
+            <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
+        </div>
     </footer>
     
 </body>
