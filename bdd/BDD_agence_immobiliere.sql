@@ -27,7 +27,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `clients` (
-  `id` int(11) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `identifiant` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `motdepasse` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `role` enum('user','admin') COLLATE utf8_unicode_ci NOT NULL DEFAULT 'user'
@@ -68,7 +68,7 @@ INSERT INTO `clients` (`id`, `identifiant`, `motdepasse`, `role`) VALUES
 --
 
 CREATE TABLE `logements` (
-  `id` int(11) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `adresse` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `type` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `surface` int(11) NOT NULL
