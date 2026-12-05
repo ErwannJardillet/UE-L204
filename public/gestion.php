@@ -1,0 +1,149 @@
+<?php
+require __DIR__ . '/../config/connexion_bdd.php';
+
+$types_biens = ["maison", "appartement", "duplex", "loft", "studio"];
+$erreurs = [];
+$message = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $typeChoisi = $_POST['type_biens'] ?? '';
+    $surface = $_POST['surface'] ?? '0';
+    $adresse = $_POST['adresse'] ?? '' ;
+    if (!is_numeric($surface) || $surface<9)
+        {
+            $erreurs[] = "La surface est trop faible";
+            $surface = "";
+        }
+    if (!in_array($typeChoisi, $types_biens)) { 
+            $erreurs[] = "Le type choisi n'existe pas";
+            $typeChoisi = "";
+        } 
+    if (!is_string($adresse) || mb_strlen($adresse)<12) {
+            $erreurs[] = "L'adresse ne convient pas'";
+            $adresse = "";
+    }
+ 
+    if (empty($erreurs)) {
+        try {
+            $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface) VALUES (:adresse, :type, :surface)");
+            $requete->execute([
+                ':adresse'=> $adresse,
+                ':type' => $typeChoisi,
+                ':surface' => $surface
+            ]);
+            $message = "Le logement a bien été ajouté !";
+            }
+        catch (PDOException $e) {
+            $erreurs[] = "Une erreur est survenue lors de l'ajout du logement.";
+        }
+    }
+            
+}
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style_gestion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <img src="img/logo.png">
+        <nav>
+            <ul>
+                <li><a href="">Accueil</a></li>
+                <li><a href="biens.php">Biens</a></li>
+                <li class="actuel"><a href="gestion.php">Gestion</a></li>
+                <li><a href="">Mon compte</a></li>
+                <li class="deconnexion"><a href=""><i class="fa-solid fa-power-off"></i>Déconnexion</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero_header">
+            <hr>
+            <h1>Gestion des biens</h1>
+            <p>Ajoutez, modifiez ou supprimez des biens immobiliers</p>
+        </section>
+        <section class="container">
+            <div class="menu_gauche">
+                <div class="admin_gauche">
+                    <div>
+                        <i class="fa-solid fa-circle-user fa-4x"></i>
+                    </div>
+                    <div class="admingauche_p2">
+                        <span>Administrateur</span>
+                        <p>Espace de gestion</p>
+                    </div>
+                </div>
+                <hr id="hr_menugauche">
+                <ul>
+                    <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
+                    <li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li>
+                    <li><i class="fa-solid fa-pen"></i>Gérer les biens</li>
+                    <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
+                </ul>
+            </div>
+            <div class="formulaire_nv_bien">
+                <form method="post" action="gestion.php">
+                    <div class="intro_formulaire">
+                        <h2> Ajoutez un nouveau bien</h2>
+                        <p>Renseignez les informations du logement à ajouter à la base de données.</p>
+                    </div>
+                    <fieldset class="encadrement_UE">
+                        <div class="champ large">
+                            <label for="Adresse">Adresse *</label>
+                            <input type="text" placeholder="Exemple : 12 Avenue Albert Thomas, 87000 Limoges" id="adresse" name="adresse" required>
+                        </div>
+
+                        <div class="champ">
+                            <label for="type_biens">Type de biens *</label>
+                            <select id="type_biens" name="type_biens">
+                                <option value="maison">Maison</option>
+                                <option value="appartement">Appartement</option>
+                                <option value="duplex">Duplex</option>
+                                <option value="loft">Loft</option>
+                                <option value="studio">Studio</option>
+                            </select>
+                        </div>
+
+                        <div class="champ">
+                            <label for="surface">Surface (m2) *</label>
+                            <input type="surface" placeholder="Exemple : 67" id="surface" name="surface">
+                        </div>
+
+                        <div class="champ large">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description"></textarea>
+                        </div>
+
+                        <div class="champ image">
+                            <label for="images_envoyées">Photos du bien</label>
+                            <input type="file" id="photos" name="photos" accept="image/*" multiple>   
+                        </div>
+
+                        <div class="champ large">
+                            <button type="submit">Ajouter</button>
+                        </div>
+                    </fieldset>
+                </form>
+                <?php if (!empty($message)): ?>
+                    <p class="confirmation"><?= htmlspecialchars($message) ?></p>
+                <?php endif; ?>
+
+                <?php foreach ($erreurs as $erreur): ?>
+                    <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Agence Immobilière</p>
+        <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
+    </footer>
+    
+</body>
+</html>
