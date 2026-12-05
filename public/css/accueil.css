@@ -1,0 +1,131 @@
+*, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
+
+/* Styles propres à la page d'accueil (le reste est dans style.css) */
+
+/* Bandeau d'accueil */
+.hero {
+    min-height: 355px;
+    display: flex;
+    align-items: center;
+    padding: var(--e5) 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: url("../img/villa-lever-soleil.png") right center / cover no-repeat;
+}
+
+.hero .conteneur {
+    width: 100%;
+}
+
+.hero-texte {
+    position: relative;
+    max-width: 540px;
+}
+
+/* Voile crème doux, calé sur le bloc de texte : sa fin de dégradé suit toujours le bord du texte */
+.hero-texte:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -200px;
+    bottom: -200px;
+    left: -100vw;
+    right: -260px;
+    background: linear-gradient(90deg, var(--fond) 0, rgba(var(--fond-rgb), .92) calc(100% - 280px), rgba(var(--fond-rgb), .55) calc(100% - 140px), rgba(var(--fond-rgb), 0) 100%);
+}
+
+.hero-description {
+    margin: var(--e3) 0 var(--e4);
+    font-size: 1.125rem;
+}
+
+/* Sections */
+.section {
+    padding-top: var(--e5);
+}
+
+.section:last-child {
+    padding-bottom: var(--e5);
+}
+
+.ligne {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--e2);
+}
+
+.ligne .icone {
+    margin-top: 2px;
+    color: var(--or);
+}
+
+/* Pourquoi choisir notre agence */
+.atouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.atout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--e3);
+    padding: 4px var(--e4);
+}
+
+.atout:first-child {
+    padding-left: 0;
+}
+
+.atout:last-child {
+    padding-right: 0;
+}
+
+.atout + .atout {
+    border-left: 1px solid var(--trait);
+}
+
+.atout h3 {
+    margin-bottom: 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.atout p {
+    color: var(--texte-doux);
+    font-size: .9375rem;
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+    .atouts {
+        grid-template-columns: 1fr;
+        gap: var(--e3);
+    }
+
+    .atout,
+    .atout:first-child,
+    .atout:last-child {
+        padding: 0;
+    }
+
+    .atout + .atout {
+        border-left: 0;
+        border-top: 1px solid var(--trait);
+        padding-top: var(--e3);
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .hero-texte:before {
+        display: none;
+    }
+
+    .hero {
+        background:
+            linear-gradient(180deg, rgba(var(--fond-rgb), .95) 0%, rgba(var(--fond-rgb), .85) 60%, rgba(var(--fond-rgb), .55) 100%),
+            url("../img/villa-lever-soleil.png") 75% center / cover no-repeat;
+    }
+}

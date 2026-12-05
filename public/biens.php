@@ -51,7 +51,7 @@ $nb = count($biens);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nos biens disponibles - Agence Immobilière</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/biens.css">
 </head>
 <body>
 
