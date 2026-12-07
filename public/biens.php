@@ -48,83 +48,108 @@ $nb = count($biens);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nos biens disponibles - Agence Immobilière</title>
-    <link rel="stylesheet" href="css/biens.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nos biens disponibles - Agence Immobilière</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/biens.css">
+    </head>
+    <body>
+        <header class="entete">
+            <div class="conteneur entete-contenu">
+                <a href="index.php" class="logo">Agence Immobilière</a>
+                <nav aria-label="Navigation principale">
+                    <a href="index.php">Accueil</a>
+                    <a href="biens.php" class="actif" aria-current="page">Biens</a>
+                    <?php
+                        if (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] != 'Administrateur') {
+                            echo '<a href="favoris.php">Favoris</a>';
+                        }
+                        elseif (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] == 'Administrateur') {
+                            echo '<a href="gestion.php">Gestion</a>';
+                        }
+                    ?>
+                    <?php
+                        if (isset($_SESSION['identifiant'])) {
+                            echo '<a href="deconnexion.php" class="bouton-contour">
+                            <svg class="icone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-power preview-icon"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                            Deconnexion
+                            </a>';
+                            }
+                        else {
+                            echo '<a href="connexion.php" class="bouton-contour">
+                            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Connexion
+                            </a>';
+                        }
+                    ?>
+                </nav>
+            </div>
+        </header>
 
-<header>
-    <a href="index.php" class="logo">Agence Immobilière</a>
-    <nav>
-        <a href="index.php">Accueil</a>
-        <a href="biens.php" class="actif">Biens</a>
-        <a href="connexion.php">Connexion</a>
-    </nav>
-</header>
+        <main>
+            <section class="intro">
+                <p>AGENCE IMMOBILIÈRE</p>
+                <h1>Nos biens disponibles</h1>
+                <p>Découvrez notre sélection de biens à la vente et à la location à Limoges et ses environs.</p>
+            </section>
 
-<main>
-    <section class="intro">
-        <p>AGENCE IMMOBILIÈRE</p>
-        <h1>Nos biens disponibles</h1>
-        <p>Découvrez notre sélection de biens à la vente et à la location à Limoges et ses environs.</p>
-    </section>
+            <form method="get" action="biens.php" class="filtres">
+                <label>
+                    Type
+                    <select name="type">
+                        <option value="">Tous les types</option>
+                        <?php foreach ($types as $type): ?>
+                            <option value="<?= htmlspecialchars($type) ?>" <?= $type === $typeChoisi ? 'selected' : '' ?>>
+                                <?= htmlspecialchars(ucfirst($type)) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
 
-    <form method="get" action="biens.php" class="filtres">
-        <label>
-            Type
-            <select name="type">
-                <option value="">Tous les types</option>
-                <?php foreach ($types as $type): ?>
-                    <option value="<?= htmlspecialchars($type) ?>" <?= $type === $typeChoisi ? 'selected' : '' ?>>
-                        <?= htmlspecialchars(ucfirst($type)) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </label>
+                <label>
+                    Surface minimale
+                    <select name="surface">
+                        <?php foreach ($surfaces as $surface): ?>
+                            <option value="<?= $surface ?>" <?= $surface === $surfaceMin ? 'selected' : '' ?>>
+                                <?= $surface ?> m²
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
 
-        <label>
-            Surface minimale
-            <select name="surface">
-                <?php foreach ($surfaces as $surface): ?>
-                    <option value="<?= $surface ?>" <?= $surface === $surfaceMin ? 'selected' : '' ?>>
-                        <?= $surface ?> m²
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </label>
+                <button type="submit">Rechercher</button>
+            </form>
 
-        <button type="submit">Rechercher</button>
-    </form>
+            <?php foreach ($erreurs as $erreur): ?>
+                <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
+            <?php endforeach; ?>
 
-    <?php foreach ($erreurs as $erreur): ?>
-        <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
-    <?php endforeach; ?>
+            <?php if (empty($erreurs)): ?>
+                <h2><?= $nb ?> bien<?= $nb > 1 ? 's' : '' ?> disponible<?= $nb > 1 ? 's' : '' ?></h2>
+            <?php endif; ?>
 
-    <?php if (empty($erreurs)): ?>
-        <h2><?= $nb ?> bien<?= $nb > 1 ? 's' : '' ?> disponible<?= $nb > 1 ? 's' : '' ?></h2>
-    <?php endif; ?>
+            <?php if (empty($erreurs) && $nb === 0): ?>
+                <p>Aucun bien ne correspond à votre recherche.</p>
+            <?php endif; ?>
 
-    <?php if (empty($erreurs) && $nb === 0): ?>
-        <p>Aucun bien ne correspond à votre recherche.</p>
-    <?php endif; ?>
+            <?php foreach ($biens as $bien): ?>
+                <article class="bien">
+                    <p class="type"><?= htmlspecialchars($bien['type']) ?></p>
+                    <p>Adresse : <?= htmlspecialchars($bien['adresse']) ?></p>
+                    <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
+                    <a href="detail.php?id=<?= (int) $bien['id'] ?>">Voir le détail →</a>
+                </article>
+            <?php endforeach; ?>
+        </main>
 
-    <?php foreach ($biens as $bien): ?>
-        <article class="bien">
-            <p class="type"><?= htmlspecialchars($bien['type']) ?></p>
-            <p>Adresse : <?= htmlspecialchars($bien['adresse']) ?></p>
-            <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
-            <a href="detail.php?id=<?= (int) $bien['id'] ?>">Voir le détail →</a>
-        </article>
-    <?php endforeach; ?>
-</main>
+        <footer>
+            <p>Agence Immobilière</p>
+            <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
+        </footer>
 
-<footer>
-    <p>Agence Immobilière</p>
-    <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
-</footer>
-
-</body>
+    </body>
 </html>
