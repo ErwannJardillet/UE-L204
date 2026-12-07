@@ -68,7 +68,7 @@ INSERT INTO `clients` (`id`, `identifiant`, `motdepasse`, `role`) VALUES
 --
 
 CREATE TABLE `logements` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int(11) NOT NULL,
   `adresse` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `type` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `surface` int(11) NOT NULL
@@ -99,16 +99,30 @@ INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
 (18, '33 rue Armand Dutreix, 87000 Limoges', 'duplex', 104),
 (19, '15 rue Théodore Bac, 87000 Limoges', 'studio', 31),
 (20, '48 avenue Garibaldi, 87000 Limoges', 'appartement', 59),
-(21, '2 rue d\'Isly, 87000 Limoges', 'appartement', 81),
+(21, '2 rue dIsly, 87000 Limoges', 'appartement', 81),
 (22, '11 rue Ferrerie, 87000 Limoges', 'loft', 135),
 (23, '76 avenue Adrien Tarrade, 87100 Limoges', 'maison', 182),
 (24, '19 rue de Feytiat, 87000 Limoges', 'maison', 105),
 (25, '6 rue du Clocher, 87000 Limoges', 'studio', 24);
 
+
+--
+-- Table structure for table `favoris`
+--
+
+CREATE TABLE `favoris` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_client` int(11) NOT NULL,
+  `id_logement` int(11) NOT NULL,
+
+  FOREIGN KEY (id_client) REFERENCES clients(id),
+  FOREIGN KEY (id_logement) REFERENCES logements(id),
+
+  UNIQUE (id_client, id_logement)
+);
 --
 -- Indexes for dumped tables
 --
-
 --
 -- Indexes for table `clients`
 --
