@@ -1,0 +1,102 @@
+*, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
+.hero {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    padding: var(--e5) 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: url("../img/villa-lever-soleil.png") right center / cover no-repeat;
+}
+
+.hero .conteneur {
+    width: 100%;
+}
+
+.hero-texte {
+    position: relative;
+    max-width: 500px;
+}
+
+/* Voile crème doux, calé sur le bloc de texte : sa fin de dégradé suit toujours le bord du texte */
+.hero-texte:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -200px;
+    bottom: -200px;
+    left: -100vw;
+    right: -260px;
+    background: linear-gradient(90deg, var(--fond) 0, rgba(var(--fond-rgb), .92) calc(100% - 280px), rgba(var(--fond-rgb), .55) calc(100% - 140px), rgba(var(--fond-rgb), 0) 100%);
+}
+.container_fav {
+    width: 80%;
+    margin: 50px auto;
+}
+h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.9rem;
+}
+.card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    max-height: 200px;
+    background-color: #fbf6ef;
+    border-radius: 10px;
+    margin-top: 20px;
+    border: 2px solid #e8dfd2;
+    min-height: 200px;
+}
+
+/* Image : première colonne, 3 lignes */
+.card-image {
+    grid-column: 1;
+    grid-row: 1 / 4;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Description : deuxième colonne */
+.card-body {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    padding: 15px;
+    border-right : 2px solid #e8dfd2;
+}
+
+/* Bouton : troisième colonne, ligne du milieu */
+.card-body-bouton {
+    grid-column: 3;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-body-bouton a {
+    padding : 12px 25px;
+    border-radius: 10px;
+    background-color: #997238;
+    color:#ffffff;
+}
+.card-body-bouton a:hover {
+    padding : 12px 25px;
+    border-radius: 10px;
+    background-color: #8f6228;
+    color:#ffffff;
+}
+#type {
+    text-transform: uppercase;
+}
