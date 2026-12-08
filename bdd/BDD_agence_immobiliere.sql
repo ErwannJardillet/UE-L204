@@ -1,13 +1,14 @@
 -- phpMyAdmin SQL Dump
--- version 4.6.6deb5
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Nov 20, 2017 at 12:18 AM
--- Server version: 5.7.20-0ubuntu0.17.10.1
--- PHP Version: 7.1.8-1ubuntu1
+-- Hôte : 127.0.0.1:3306
+-- Généré le : mar. 08 déc. 2026 à 15:17
+-- Version du serveur : 8.4.7
+-- Version de PHP : 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
 SET time_zone = "+00:00";
 
 
@@ -17,24 +18,27 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `agence_immobiliere`
+-- Base de données : `agence_immobiliere`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `clients`
+-- Structure de la table `clients`
 --
 
-CREATE TABLE `clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `identifiant` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `motdepasse` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `role` enum('user','admin') COLLATE utf8_unicode_ci NOT NULL DEFAULT 'user'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+DROP TABLE IF EXISTS `clients`;
+CREATE TABLE IF NOT EXISTS `clients` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `identifiant` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `motdepasse` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `role` enum('user','admin') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL DEFAULT 'user',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `identifiant` (`identifiant`)
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
--- Dumping data for table `clients`
+-- Déchargement des données de la table `clients`
 --
 
 INSERT INTO `clients` (`id`, `identifiant`, `motdepasse`, `role`) VALUES
@@ -64,18 +68,45 @@ INSERT INTO `clients` (`id`, `identifiant`, `motdepasse`, `role`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `logements`
+-- Structure de la table `favoris`
 --
 
-CREATE TABLE `logements` (
-  `id` int(11) NOT NULL,
-  `adresse` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `type` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `surface` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+DROP TABLE IF EXISTS `favoris`;
+CREATE TABLE IF NOT EXISTS `favoris` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_client` int NOT NULL,
+  `id_logement` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id_client` (`id_client`,`id_logement`),
+  KEY `id_logement` (`id_logement`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `logements`
+-- Déchargement des données de la table `favoris`
+--
+
+INSERT INTO `favoris` (`id`, `id_client`, `id_logement`) VALUES
+(1, 2, 1),
+(2, 2, 2),
+(3, 3, 9);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `logements`
+--
+
+DROP TABLE IF EXISTS `logements`;
+CREATE TABLE IF NOT EXISTS `logements` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `adresse` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `surface` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Déchargement des données de la table `logements`
 --
 
 INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
@@ -99,57 +130,25 @@ INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
 (18, '33 rue Armand Dutreix, 87000 Limoges', 'duplex', 104),
 (19, '15 rue Théodore Bac, 87000 Limoges', 'studio', 31),
 (20, '48 avenue Garibaldi, 87000 Limoges', 'appartement', 59),
-(21, '2 rue dIsly, 87000 Limoges', 'appartement', 81),
+(21, '2 rue d Isly, 87000 Limoges', 'appartement', 81),
 (22, '11 rue Ferrerie, 87000 Limoges', 'loft', 135),
 (23, '76 avenue Adrien Tarrade, 87100 Limoges', 'maison', 182),
 (24, '19 rue de Feytiat, 87000 Limoges', 'maison', 105),
-(25, '6 rue du Clocher, 87000 Limoges', 'studio', 24);
-
-
---
--- Table structure for table `favoris`
---
-
-CREATE TABLE `favoris` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `id_client` int(11) NOT NULL,
-  `id_logement` int(11) NOT NULL,
-
-  FOREIGN KEY (id_client) REFERENCES clients(id),
-  FOREIGN KEY (id_logement) REFERENCES logements(id),
-
-  UNIQUE (id_client, id_logement)
-);
---
--- Indexes for dumped tables
---
---
--- Indexes for table `clients`
---
-ALTER TABLE `clients`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `identifiant` (`identifiant`);
+(25, '6 rue du Clocher, 87000 Limoges', 'studio', 24),
+(26, '1 Rue Rochegude, 81000 Albi', 'appartement', 31);
 
 --
--- Indexes for table `logements`
---
-ALTER TABLE `logements`
-  ADD PRIMARY KEY (`id`);
-
---
--- AUTO_INCREMENT for dumped tables
+-- Contraintes pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT for table `clients`
+-- Contraintes pour la table `favoris`
 --
-ALTER TABLE `clients`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
---
--- AUTO_INCREMENT for table `logements`
---
-ALTER TABLE `logements`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+ALTER TABLE `favoris`
+  ADD CONSTRAINT `favoris_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`),
+  ADD CONSTRAINT `favoris_ibfk_2` FOREIGN KEY (`id_logement`) REFERENCES `logements` (`id`);
+COMMIT;
+
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
