@@ -40,6 +40,28 @@ if (isset($_POST['favoris']) && $bien && isset($_SESSION['identifiant'])) {
     
 }
 
+if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifiant'])){
+    try{
+        $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');
+        $requete_client->execute(['identifiant' => $_SESSION['identifiant']]);
+        $client = $requete_client->fetch();
+
+        if($client){
+            $requete_questionnaire = $pdo->prepare('INSERT INTO question_formulaire (id_client,id_logement,sujet_questionnaire,message_questionnaire) VALUES (:id_client, :id_logement, :sujet_questionnaire, :message_questionnaire)');
+            $requete_questionnaire->execute([
+                ':id_client'=> $client['id'],
+                ':id_logement' => $bien['id'],
+                ':sujet_questionnaire' => $_POST['sujet_questionnaire'],
+                ':message_questionnaire' => $_POST['message_questionnaire']
+
+            ]);
+        }
+    }
+    catch (PDOException $e) {
+        $erreurs[] = "Une erreur est survenue lors de l'ajout du logement.";
+    }
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -91,6 +113,22 @@ if (isset($_POST['favoris']) && $bien && isset($_SESSION['identifiant'])) {
 			<form method="POST">
                 <input type="hidden" name="id" value="<?= (int) $bien['id'] ?>">
                 <button type="submit" name="favoris">Ajouter aux favoris</button>
+            </form>
+            <br>
+            <form method="POST"> <!-- Formulaire question -->
+                <h2>Une question ?</h2>
+                <div>
+                    <input type="hidden" name="id" value="<?= (int) $bien['id'] ?>">
+                    <label for="sujet_questionnaire">Le sujet *</label>
+                    <input type="text" id="sujet_questionnaire" name="sujet_questionnaire" required>
+                </div>
+                <div>
+                    <label for="message_questionnaire">Votre message *</label>
+                    <textarea id="message_questionnaire" name="message_questionnaire" required></textarea>
+                </div>
+                <div>
+                    <button type="submit" name="formulaire_question">Envoyez</button>
+                </div>
             </form>
             <div>
                 <?php foreach ($erreurs as $erreur): ?>

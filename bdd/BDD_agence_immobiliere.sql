@@ -93,6 +93,31 @@ INSERT INTO `favoris` (`id`, `id_client`, `id_logement`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `question_formulaire`
+--
+
+DROP TABLE IF EXISTS `question_formulaire`;
+CREATE TABLE IF NOT EXISTS `question_formulaire`(
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_client` int NOT NULL,
+  `id_logement` int NOT NULL,
+  `sujet_questionnaire` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `message_questionnaire` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `logements`
+--
+
+INSERT INTO `question_formulaire` (`id`, `id_client`, `id_logement`, `sujet_questionnaire`, `message_questionnaire`) VALUES
+(1,2,1,'Etat de la plomberie','Bonjour, je voulais savoir si la plomberie a été refaite. Cordialement, DUPONT Marie'),
+(2,3,2,'Etat des lieux','Bonjour, notre ami qui est entrée en conctact avec vous pour la vente de la maison nous a prévenus que beaucoup de dalle ont été cassées lors du déménagement. Nous voulons savoir si ces dalles ont été changées. Cordialement, MARTIN Julien'),
+(3,4,3,'Etat de la chaudière','Bonjour, je voulais savoir si le problème de fuite de la chaudière avait été réglé. Cordialement, BERNART Sophie');
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `logements`
 --
 
@@ -147,6 +172,14 @@ INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
 ALTER TABLE `favoris`
   ADD CONSTRAINT `favoris_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`),
   ADD CONSTRAINT `favoris_ibfk_2` FOREIGN KEY (`id_logement`) REFERENCES `logements` (`id`);
+COMMIT;
+
+--
+-- Contraintes pour la table `question_formulaire`
+--
+ALTER TABLE `question_formulaire`
+  ADD CONSTRAINT `question_formulaire_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`),
+  ADD CONSTRAINT `question_formulaire_ibfk_2` FOREIGN KEY (`id_logement`) REFERENCES `logements` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
