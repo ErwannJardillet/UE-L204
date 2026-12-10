@@ -9,11 +9,11 @@ if (!isset($_SESSION['identifiant'])) {
 }
 
 if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
-    $requete = $pdo->prepare("DELETE FROM favoris WHERE id = :id");
-    $requete->execute(['id' => $_SESSION['id']]);
+    $requete = $pdo->prepare("DELETE FROM favoris WHERE id_client = :id_client");
+    $requete->execute(['id_client' => $_SESSION['id']]);
 
-    $requete = $pdo->prepare("DELETE FROM question_formulaire WHERE id = :id");
-    $requete->execute(['id' => $_SESSION['id']]);
+    $requete = $pdo->prepare("DELETE FROM question_formulaire WHERE id_client = :id_client");
+    $requete->execute(['id_client' => $_SESSION['id']]);
 
     $requete = $pdo->prepare("DELETE FROM clients WHERE id = :id");
     $requete->execute(['id' => $_SESSION['id']]);
