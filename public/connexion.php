@@ -98,9 +98,12 @@ if (isset($_POST["identifiant"])
                 </div>
             </form>
         <?php } ?>
+        <br>
+        <a href="inscription.php">Pas de compte ? Créez-en un</a>
         </section>
         
     </main>
+    <br>
     <footer>
         <p>Agence Immobilière</p>
         <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
