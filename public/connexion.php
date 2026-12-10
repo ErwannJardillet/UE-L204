@@ -15,6 +15,7 @@ if (isset($_POST["identifiant"])
 
         if ($client && password_verify($_POST['mdp'], $client['motdepasse'])){
             $_SESSION["identifiant"] = $_POST["identifiant"];
+            $_SESSION['id'] = $client['id'];
         } elseif (!$client) {
             $erreur = "L'identifiant est incorrect.";
         } else {

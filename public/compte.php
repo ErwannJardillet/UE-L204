@@ -118,8 +118,8 @@ if (isset($_POST['new_identifiant'])) {
                 <hr id="hr_menugauche">
                 <ul>
                     <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
-                    <li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li>
-                    <li><i class="fa-solid fa-pen"></i>Gérer les biens</li>
+                    <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
+                    <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
                     <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
                 </ul>
             </div>
@@ -127,7 +127,7 @@ if (isset($_POST['new_identifiant'])) {
                 <form method="post" action="compte.php">
                     <div class="intro_formulaire">
                         <h2>Modifier mon profil</h2>
-                        <p>Changer les information lié à mon profil</p>
+                        <p>Changer les informations lié à mon profil</p>
                     </div>
                         <div>
                             <label for="new_identifiant">Identifiant *</label>
