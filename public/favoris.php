@@ -1,8 +1,12 @@
 <?php
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
-?>
-<?php 
+
+if (!isset($_SESSION['identifiant'])) {
+    header('Location: connexion.php');
+    exit;
+}
+
     if (isset($_SESSION['identifiant'])) {
         try {
             $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');

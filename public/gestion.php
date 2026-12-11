@@ -2,6 +2,16 @@
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
+if (!isset($_SESSION['identifiant'])) {
+    header('Location: connexion.php');
+    exit;
+}
+
+if ($_SESSION['role'] != "admin") {
+    header('Location: index.php');
+    exit;
+}
+
 $types_biens = ["maison", "appartement", "duplex", "loft", "studio"];
 $erreurs = [];
 $message = "";
@@ -19,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $typeChoisi = "";
         } 
     if (!is_string($adresse) || mb_strlen($adresse)<12) {
-            $erreurs[] = "L'adresse ne convient pas'";
+            $erreurs[] = "L'adresse ne convient pas";
             $adresse = "";
     }
  
@@ -106,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <ul>
                     <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li>
-                    <li><i class="fa-solid fa-pen"></i>Gérer les biens</li>
+                    <a href="modification_bien.php"><li><i class="fa-solid fa-pen"></i>Gérer les biens</li></a>
                     <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
                 </ul>
             </div>
@@ -169,10 +179,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
         </div>
     </footer>
-    
-</body>
-</html>
-
     
 </body>
 </html>
