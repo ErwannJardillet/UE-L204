@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $type_choisi = $_POST['type_biens'];
     $surface = $_POST['surface'];
     $prix = $_POST['prix'];
+    $description = $_POST['description'];
     
 
     if (!is_numeric($surface) || $surface < 9) {
@@ -61,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Si aucune erreur, on modifie le logement
     if (empty($erreurs)) {
-        $requete = $pdo->prepare("UPDATE logements SET adresse =:adresse, type = :type_choisi, surface = :surface, prix = :prix WHERE id =:id");
-        $requete->execute(['adresse' => $adresse, 'type_choisi' => $type_choisi, 'surface' => $surface, 'prix' => $prix, 'id' => $id]);
+        $requete = $pdo->prepare("UPDATE logements SET adresse =:adresse, type = :type_choisi, surface = :surface, prix = :prix, description = :description WHERE id =:id");
+        $requete->execute(['adresse' => $adresse, 'type_choisi' => $type_choisi, 'surface' => $surface, 'prix' => $prix, 'description' => $description, 'id' => $id]);
         $message = "Le logement a bien été modifié !";
     }
 }
@@ -194,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <div class="champ large">
                             <label for="description">Description</label>
-                            <textarea id="description" name="description"></textarea>
+                            <textarea id="description" name="description"><?php echo htmlspecialchars($bien['description'] ?? ''); ?></textarea>
                         </div>
 
                         <div class="champ image">

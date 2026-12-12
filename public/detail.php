@@ -138,6 +138,11 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
                     <span class="carousel-control-next-icon"></span>
                 </button>
             </div>
+            <?php 
+            if (!empty($bien['description'])) {
+                echo '<p>Description : ' . htmlspecialchars($bien['description']) . '</p>';
+            }
+            ?>
             <?php if ($_SESSION['identifiant'] != "Administrateur") { ?>
 			<form method="POST">
                 <input type="hidden" name="id" value="<?= (int) $bien['id'] ?>">

@@ -20,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $surface = $_POST['surface'] ?? '0';
     $adresse = $_POST['adresse'] ?? '' ;
     $prix = $_POST['prix'] ?? '0';
-    
+    $description = $_POST['description'] ?? '' ;
+
     if (!is_numeric($surface) || $surface<9)
         {
             $erreurs[] = "La surface est trop faible";
@@ -41,12 +42,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  
     if (empty($erreurs)) {
         try {
-            $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface,prix) VALUES (:adresse, :type, :surface, :prix)");
+            $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface,prix,description) VALUES (:adresse, :type, :surface, :prix, :description)");
             $requete->execute([
                 ':adresse'=> $adresse,
                 ':type' => $typeChoisi,
                 ':surface' => $surface,
                 ':prix' => $prix,
+                ':description' => $description,
             ]);
             $message = "Le logement a bien été ajouté !";
             }

@@ -221,6 +221,7 @@ CREATE TABLE IF NOT EXISTS `logements` (
   `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
   `surface` int NOT NULL,
   `prix` int NOT NULL,
+  `description` TEXT CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
@@ -228,33 +229,33 @@ CREATE TABLE IF NOT EXISTS `logements` (
 -- Déchargement des données de la table `logements`
 --
 
-INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`, `prix`) VALUES
-(1, '12 avenue Albert Thomas, 87000 Limoges', 'appartement', 67, 102000),
-(2, '3 avenue de Landouge, 87100 Limoges', 'maison', 137, 245000),
-(3, '25 rue Jean Jaurès, 87000 Limoges', 'appartement', 54, 85000),
-(4, '8 boulevard Gambetta, 87000 Limoges', 'studio', 22, 38000),
-(5, '41 avenue du Général Leclerc, 87100 Limoges', 'appartement', 78, 112000),
-(6, '17 rue de la Boucherie, 87000 Limoges', 'duplex', 95, 155000),
-(7, '56 avenue Émile Labussière, 87100 Limoges', 'maison', 112, 195000),
-(8, '4 place de la République, 87000 Limoges', 'appartement', 88, 145000),
-(9, '29 rue François Chénieux, 87000 Limoges', 'studio', 19, 33000),
-(10, '102 avenue Baudin, 87000 Limoges', 'appartement', 63, 94000),
-(11, '13 rue Montmailler, 87000 Limoges', 'studio', 27, 45000),
-(12, '7 boulevard Victor Hugo, 87000 Limoges', 'loft', 120, 195000),
-(13, '38 rue des Combes, 87100 Limoges', 'maison', 96, 170000),
-(14, '9 avenue de la Libération, 87000 Limoges', 'appartement', 45, 68000),
-(15, '21 rue Aristide Briand, 87100 Limoges', 'maison', 158, 275000),
-(16, '64 rue de Nexon, 87000 Limoges', 'maison', 124, 215000),
-(17, '5 avenue Georges Dumas, 87000 Limoges', 'appartement', 72, 110000),
-(18, '33 rue Armand Dutreix, 87000 Limoges', 'duplex', 104, 170000),
-(19, '15 rue Théodore Bac, 87000 Limoges', 'studio', 31, 52000),
-(20, '48 avenue Garibaldi, 87000 Limoges', 'appartement', 59, 90000),
-(21, '2 rue d Isly, 87000 Limoges', 'appartement', 81, 125000),
-(22, '11 rue Ferrerie, 87000 Limoges', 'loft', 135, 220000),
-(23, '76 avenue Adrien Tarrade, 87100 Limoges', 'maison', 182, 320000),
-(24, '19 rue de Feytiat, 87000 Limoges', 'maison', 105, 185000),
-(25, '6 rue du Clocher, 87000 Limoges', 'studio', 24, 41000),
-(26, '1 Rue Rochegude, 81000 Albi', 'appartement', 31, 72000);
+INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`, `prix`,`description`) VALUES
+(1, '12 avenue Albert Thomas, 87000 Limoges', 'appartement', 67, 102000, 'Lorem ipsum'),
+(2, '3 avenue de Landouge, 87100 Limoges', 'maison', 137, 245000, 'Lorem ipsum'),
+(3, '25 rue Jean Jaurès, 87000 Limoges', 'appartement', 54, 85000, 'Lorem ipsum'),
+(4, '8 boulevard Gambetta, 87000 Limoges', 'studio', 22, 38000, 'Lorem ipsum'),
+(5, '41 avenue du Général Leclerc, 87100 Limoges', 'appartement', 78, 112000, 'Lorem ipsum'),
+(6, '17 rue de la Boucherie, 87000 Limoges', 'duplex', 95, 155000, 'Lorem ipsum'),
+(7, '56 avenue Émile Labussière, 87100 Limoges', 'maison', 112, 195000, 'Lorem ipsum'),
+(8, '4 place de la République, 87000 Limoges', 'appartement', 88, 145000, 'Lorem ipsum'),
+(9, '29 rue François Chénieux, 87000 Limoges', 'studio', 19, 33000, 'Lorem ipsum'),
+(10, '102 avenue Baudin, 87000 Limoges', 'appartement', 63, 94000, 'Lorem ipsum'),
+(11, '13 rue Montmailler, 87000 Limoges', 'studio', 27, 45000, 'Lorem ipsum'),
+(12, '7 boulevard Victor Hugo, 87000 Limoges', 'loft', 120, 195000, 'Lorem ipsum'),
+(13, '38 rue des Combes, 87100 Limoges', 'maison', 96, 170000, 'Lorem ipsum'),
+(14, '9 avenue de la Libération, 87000 Limoges', 'appartement', 45, 68000, 'Lorem ipsum'),
+(15, '21 rue Aristide Briand, 87100 Limoges', 'maison', 158, 275000, 'Lorem ipsum'),
+(16, '64 rue de Nexon, 87000 Limoges', 'maison', 124, 215000, 'Lorem ipsum'),
+(17, '5 avenue Georges Dumas, 87000 Limoges', 'appartement', 72, 110000, 'Lorem ipsum'),
+(18, '33 rue Armand Dutreix, 87000 Limoges', 'duplex', 104, 170000, 'Lorem ipsum'),
+(19, '15 rue Théodore Bac, 87000 Limoges', 'studio', 31, 52000, 'Lorem ipsum'),
+(20, '48 avenue Garibaldi, 87000 Limoges', 'appartement', 59, 90000, 'Lorem ipsum'),
+(21, '2 rue d Isly, 87000 Limoges', 'appartement', 81, 125000, 'Lorem ipsum'),
+(22, '11 rue Ferrerie, 87000 Limoges', 'loft', 135, 220000, 'Lorem ipsum'),
+(23, '76 avenue Adrien Tarrade, 87100 Limoges', 'maison', 182, 320000, 'Lorem ipsum'),
+(24, '19 rue de Feytiat, 87000 Limoges', 'maison', 105, 185000, 'Lorem ipsum'),
+(25, '6 rue du Clocher, 87000 Limoges', 'studio', 24, 41000, 'Lorem ipsum'),
+(26, '1 Rue Rochegude, 81000 Albi', 'appartement', 31, 72000, 'Lorem ipsum');
 
 -- --------------------------------------------------------
 
