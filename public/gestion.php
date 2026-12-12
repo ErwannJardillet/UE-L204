@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li>
                     <a href="modification_bien.php"><li><i class="fa-solid fa-pen"></i>Gérer les biens</li></a>
-                    <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
+                    <a href="utilisateurs.php"><li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li></a>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">
