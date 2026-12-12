@@ -78,10 +78,10 @@ if (isset($_POST['new_identifiant'])) {
                         echo '<a href="favoris.php">Favoris</a>';
                     }
                     elseif (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] == 'Administrateur') {
-                        echo '<a href="gestion.php" aria-current="page">Gestion</a>';
+                        echo '<a href="gestion.php">Gestion</a>';
                     }
                 ?>
-                <a href="compte.php" class="actif">Mon compte</a>
+                <a href="compte.php" class="actif" aria-current="page">Mon compte</a>
                 <?php
                     if (isset($_SESSION['identifiant'])) {
                         echo '<a href="deconnexion.php" class="bouton-contour">
@@ -120,7 +120,7 @@ if (isset($_POST['new_identifiant'])) {
                     <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
                     <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
-                    <a href="favoris.php"><li><i class="fa-solid fa-users"></i>Mes favoris</li></a>
+                    <a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">
