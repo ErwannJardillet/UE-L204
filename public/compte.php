@@ -116,16 +116,19 @@ if (isset($_POST['new_identifiant'])) {
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
-                    <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon profil</li></a>
-                    <a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>
+                    <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon compte</li></a>
+                    <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
+                    <?php if ($_SESSION['role'] == "user") {
+                        echo '<a href="messagerie.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Messagerie</li></a>';
+                    }
+                    ?>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">
                 <form method="post" action="compte.php">
                     <div class="intro_formulaire">
-                        <h2>Modifier mon profil</h2>
-                        <p>Changer les informations lié à mon profil</p>
+                        <h2>Modifier mon compte</h2>
+                        <p>Changer les informations lié à mon compte</p>
                     </div>
                         <div>
                             <label for="new_identifiant">Identifiant *</label>

@@ -2,7 +2,7 @@
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 // verif administrateur
-if (!isset($_SESSION['identifiant']) || $_SESSION['identifiant'] == "Administrateur") {
+if (!isset($_SESSION['identifiant']) || $_SESSION['role'] == "admin") {
     header('Location: index.php');
     exit;
 }

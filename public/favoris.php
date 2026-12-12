@@ -6,6 +6,11 @@ if (!isset($_SESSION['identifiant'])) {
     header('Location: connexion.php');
     exit;
 }
+
+if ($_SESSION['role'] != "admin"){
+    header('Location: index.php');
+    exit;
+}
     if (isset($_SESSION['identifiant'])) {
         try {
             $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');

@@ -50,10 +50,10 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                         echo '<a href="favoris.php">Favoris</a>';
                     }
                     elseif (isset($_SESSION['identifiant']) && $_SESSION['role'] == 'admin') {
-                        echo '<a href="gestion.php" class="actif" aria-current="page">Gestion</a>';
+                        echo '<a href="gestion.php">Gestion</a>';
                     }
                 ?>
-                <a href="compte.php">Mon compte</a>
+                <a href="compte.php" class="actif" aria-current="page">Mon compte</a>
                 <?php
                     if (isset($_SESSION['identifiant'])) {
                         echo '<a href="deconnexion.php" class="bouton-contour">
@@ -88,21 +88,24 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <a href="compte.php"><li><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
-                    <a href="suppression.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-pen"></i>Supprimer mon profil</li></a>
-                    <a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>
+                    <a href="compte.php"><li><i class="fa-solid fa-circle-plus"></i>Modifier mon compte</li></a>
+                    <a href="suppression.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
+                    <?php if ($_SESSION['role'] == "user") {
+                        echo '<a href="messagerie.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Messagerie</li></a>';
+                    }
+                    ?>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">
                 <form method="post" action="suppression.php">
                     <div class="intro_formulaire">
-                        <h2>Supprimer mon profil</h2>
-                        <p>Supprimer définitivement les informations lié à mon profil</p>
+                        <h2>Supprimer mon compte</h2>
+                        <p>Supprimer définitivement les informations lié à mon compte</p>
                     </div>
 
                     <?php
                     if ($_SESSION["role"] === "admin"){
-                        echo "<p> vous ne pouvez pas supprimé le compte administrateur </p>";
+                        echo "<p> Vous ne pouvez pas supprimé le compte administrateur. </p>";
                     } else { ?>
                     <div>
                         <input type="checkbox" id="confirmation" name="confirmation" value="oui" required></input>

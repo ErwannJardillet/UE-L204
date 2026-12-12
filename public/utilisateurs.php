@@ -2,7 +2,7 @@
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 // verif administrateur
-if (!isset($_SESSION['identifiant']) || $_SESSION['identifiant'] != "Administrateur") {
+if (!isset($_SESSION['identifiant']) || $_SESSION['role'] != "admin") {
     header('Location: index.php');
     exit;
 }
@@ -79,6 +79,7 @@ catch (PDOException $e) {
                         echo '<a href="gestion.php" class="actif" aria-current="page">Gestion</a>';
                     }
                 ?>
+                <a href="compte.php">Mon compte</a>
                 <?php
                     if (isset($_SESSION['identifiant'])) {
                         echo '<a href="deconnexion.php" class="bouton-contour">

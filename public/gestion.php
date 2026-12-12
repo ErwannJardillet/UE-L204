@@ -79,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         echo '<a href="gestion.php" class="actif" aria-current="page">Gestion</a>';
                     }
                 ?>
+                <a href="compte.php">Mon compte</a>
                 <?php
                     if (isset($_SESSION['identifiant'])) {
                         echo '<a href="deconnexion.php" class="bouton-contour">

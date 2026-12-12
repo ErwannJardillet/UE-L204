@@ -131,6 +131,7 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
                     <span class="carousel-control-next-icon"></span>
                 </button>
             </div>
+            <?php if ($_SESSION['identifiant'] != "Administrateur") { ?>
 			<form method="POST">
                 <input type="hidden" name="id" value="<?= (int) $bien['id'] ?>">
                 <button type="submit" name="favoris">Ajouter aux favoris</button>
@@ -151,6 +152,7 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
                     <button type="submit" name="formulaire_question">Envoyez</button>
                 </div>
             </form>
+            <?php } ?>
             <div>
                 <?php foreach ($erreurs as $erreur): ?>
                     <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
