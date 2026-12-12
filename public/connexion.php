@@ -100,7 +100,10 @@ if (isset($_POST["identifiant"])
             </form>
         <?php } ?>
         <br>
-        <a href="inscription.php">Pas de compte ? Créez-en un</a>
+        <?php
+        if (!isset($_SESSION['identifiant'])) {
+        echo '<a href="inscription.php">Pas de compte ? Créez-en un</a>';
+        } ?>
         </section>
         
     </main>

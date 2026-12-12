@@ -100,7 +100,7 @@ catch (PDOException $e) {
             <div class="conteneur">
                 <div class="hero-texte">
                     <p class="surtitre">Agence immobilière</p>
-                    <h1>Favoris</h1>
+                    <h1>Gestion</h1>
                 </div>
             </div>
         </section>
@@ -117,9 +117,8 @@ catch (PDOException $e) {
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <a href="gestion.php"><li><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li></a>
-                    <li><i class="fa-solid fa-pen"></i>Gérer les biens</li>
+                    <a href="modification_bien.php"><li><i class="fa-solid fa-pen"></i>Gérer les biens</li></a>
                     <a href="utilisateurs.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li></a>
                 </ul>
             </div>

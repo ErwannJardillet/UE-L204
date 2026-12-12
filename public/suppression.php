@@ -74,7 +74,6 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
         <section class="hero_header">
             <hr>
             <h1>Mon compte</h1>
-            <p>Lorem ipsum</p>
         </section>
         <section class="container">
             <div class="menu_gauche">
@@ -84,15 +83,14 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                     </div>
                     <div class="admingauche_p2">
                         <span></span>
-                        <p>Espace de gestion</p>
+                        <p><?php echo "<p>" . $_SESSION['identifiant'] . "</p>"; ?></p>
                     </div>
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <a href="compte.php"><li><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
-                    <a href="suppression.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
-                    <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
+                    <a href="suppression.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-pen"></i>Supprimer mon profil</li></a>
+                    <a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">

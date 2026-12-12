@@ -76,7 +76,7 @@ catch (PDOException $e) {
             <div class="conteneur">
                 <div class="hero-texte">
                     <p class="surtitre">Agence immobilière</p>
-                    <h1>Favoris</h1>
+                    <h1>Mon compte</h1>
                 </div>
             </div>
         </section>
@@ -88,14 +88,13 @@ catch (PDOException $e) {
                     </div>
                     <div class="admingauche_p2">
                         <span></span>
-                        <p>Espace de gestion</p>
+                        <p><?php echo "<p>" . $_SESSION['identifiant'] . "</p>"; ?></p>
                     </div>
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <a href="compte.php"><li><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
-                    <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
+                    <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon profil</li></a>
                     <a href="messagerie.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Messagerie</li></a>
                 </ul>
             </div>

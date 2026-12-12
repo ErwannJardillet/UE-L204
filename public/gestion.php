@@ -98,8 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main>
         <section class="hero_header">
             <hr>
-            <h1>Gestion des biens</h1>
-            <p>Ajoutez, modifiez ou supprimez des biens immobiliers</p>
+            <h1>Gestion</h1>
         </section>
         <section class="container">
             <div class="menu_gauche">
@@ -114,8 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <hr id="hr_menugauche">
                 <ul>
-                    <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
-                    <li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li>
+                    <a href="gestion.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Ajouter un bien</li></a>
                     <a href="modification_bien.php"><li><i class="fa-solid fa-pen"></i>Gérer les biens</li></a>
                     <a href="utilisateurs.php"><li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li></a>
                 </ul>
