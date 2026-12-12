@@ -6,16 +6,16 @@ if (!isset($_SESSION['identifiant'])) {
     header('Location: connexion.php');
     exit;
 }
-
     if (isset($_SESSION['identifiant'])) {
         try {
             $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');
             $requete_client->execute(['identifiant' => $_SESSION['identifiant']]);
             $client = $requete_client->fetch();
             if ($client) { 
-                $requete_fav = $pdo->prepare('SELECT logements.*
+                $requete_fav = $pdo->prepare('SELECT logements.*, images.nom_fichier
                 FROM favoris
                 INNER JOIN logements ON favoris.id_logement = logements.id
+                LEFT JOIN images ON images.logement_id = logements.id AND images.position = 0
                 WHERE favoris.id_client = :id_client');
                 $requete_fav->execute(['id_client' => $client['id']]);
                 $favoris = $requete_fav->fetchAll();
@@ -85,7 +85,8 @@ if (!isset($_SESSION['identifiant'])) {
                 <?php foreach ($favoris as $bien): ?>
                     <div class="card">
                         <div class="card-image">
-                            <img src="img/appartement.webp" alt="appartement lumineux">
+                            <img src="img/biens/<?= (int) $bien['id'] ?>/<?= htmlspecialchars($bien['nom_fichier']) ?>"
+                            alt="Photo du logement">
                         </div>
                         <div class="card-body">
                             <p id="type"><?= htmlspecialchars($bien['type']) ?></p>
@@ -103,12 +104,12 @@ if (!isset($_SESSION['identifiant'])) {
                 </div>
             <?php endif; ?>
         </section>
-        </main>
-    <footer class="pied">
-        <div class="conteneur pied-contenu">
-            <p class="logo">Agence Immobilière</p>
-            <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
-        </div>
-    </footer>
+    </main>
+        <footer class="pied">
+            <div class="conteneur pied-contenu">
+                <p class="logo">Agence Immobilière</p>
+                <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
+            </div>
+        </footer>
 </body>
 </html>
