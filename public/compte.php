@@ -149,9 +149,9 @@ if (isset($_POST['new_identifiant'])) {
                         </div>
                 </form>
                 <?php 
-                echo $message; 
+                echo $message_id; 
                 echo "<br>";
-                echo $message2;
+                echo $message_mdp;
                 ?>
             </div>
         </section>

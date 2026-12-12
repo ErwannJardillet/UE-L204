@@ -102,6 +102,10 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                         <p>Supprimer définitivement les informations lié à mon profil</p>
                     </div>
 
+                    <?php
+                    if ($_SESSION["role"] === "admin"){
+                        echo "<p> vous ne pouvez pas supprimé le compte administrateur </p>";
+                    } else { ?>
                     <div>
                         <input type="checkbox" id="confirmation" name="confirmation" value="oui" required></input>
                         <label for="confirmation">Je confirme vouloir supprimer mon compte</label>
@@ -110,6 +114,7 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                     <div>
                         <button type="submit">Supprimer</button>
                     </div>
+                    <?php } ?>
                 </form>
             </div>
         </section>
