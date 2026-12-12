@@ -14,6 +14,9 @@ if (empty($erreurs)) {
         $requete = $pdo->prepare('SELECT * FROM logements WHERE id = :id');
         $requete->execute(['id' => $id]);
         $bien = $requete->fetch();
+        $req_images = $pdo->prepare('SELECT nom_fichier FROM images WHERE logement_id = :id ORDER BY position');
+        $req_images->execute(['id' => $id]);
+        $images = $req_images->fetchAll(PDO::FETCH_COLUMN);
         $message = "Le logement a bien été ajouté !";
     }
     catch (PDOException $e) {
@@ -69,6 +72,7 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Détails biens</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +115,22 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
             <h1><?= htmlspecialchars($bien['adresse']) ?></h1>
             <p>Type : <?= htmlspecialchars($bien['type']) ?></p>
             <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
+
+            <div id="carouselBien" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <?php foreach ($images as $i => $img) : ?>
+                    <div class="carousel-item <?php echo $i === 0 ? 'active' : ''; ?>">
+                        <img src="img/biens/<?= (int) $bien['id'] ?>/<?= htmlspecialchars($img) ?>" class="d-block w-100" alt="<?= htmlspecialchars($bien['adresse']) ?>">
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselBien" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselBien" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
 			<form method="POST">
                 <input type="hidden" name="id" value="<?= (int) $bien['id'] ?>">
                 <button type="submit" name="favoris">Ajouter aux favoris</button>
@@ -144,5 +164,6 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
             <p>© 2025 Agence Immobilière – Tous droits réservés.</p>
         </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
