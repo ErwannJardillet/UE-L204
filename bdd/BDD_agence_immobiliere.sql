@@ -121,15 +121,49 @@ INSERT INTO `question_formulaire` (`id`, `id_client`, `id_logement`, `sujet_ques
 -- Structure de la table `logements`
 --
 
-DROP TABLE IF EXISTS `logements`;
-CREATE TABLE IF NOT EXISTS `logements` (
+CREATE TABLE IF NOT EXISTS `images` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `adresse` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
-  `surface` int NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+  `logement_id` int NOT NULL,
+  `nom_fichier` varchar(255) NOT NULL,
+  `position` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `logement_id` (`logement_id`),
+  CONSTRAINT `fk_logement` FOREIGN KEY (`logement_id`) REFERENCES `logements` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
+INSERT INTO images (logement_id, nom_fichier, position) VALUES
+(1, 'salon.png', 0),
+(1, 'cuisine.png', 1),
+(1, 'vue.png', 2),
+(1, 'salledebain.png', 3),
+(2, 'exterieur.webp', 0),
+(2, 'salon.webp', 1),
+(2, 'cuisine.webp', 2),
+(2, 'veranda.webp', 3),
+(3, 'salon.webp', 0),
+(3, 'cuisine.webp', 1),
+(3, 'chambre.webp', 2),
+(3, 'salledebain.webp', 3),
+(4, 'salon.webp', 0),
+(4, 'terrasse.webp', 1),
+(4, 'chambre.webp', 2),
+(4, 'salledebain.webp', 3),
+(5, 'salon.webp', 0),
+(5, 'cuisine.webp', 1),
+(5, 'salledebain.webp', 3),
+(6, 'salon.webp', 0),
+(6, 'chambre.webp', 1),
+(6, 'salledebain.webp', 3),
+(7, 'exterieur.webp', 0),
+(7, 'salon.webp', 1),
+(7, 'chambre.webp', 2),
+(7, 'salledebain.webp', 3),
+(8, 'salon.webp', 0),
+(8, 'cuisine.webp', 1),
+(8, 'salledebain.webp', 3),
+(9, 'salon.webp', 0),
+(9, 'cuisine.webp', 1),
+(9, 'salledebain.webp', 3);
 --
 -- Déchargement des données de la table `logements`
 --
@@ -165,7 +199,13 @@ INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
 --
 -- Contraintes pour les tables déchargées
 --
-
+CREATE TABLE images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    bien_id INT NOT NULL,
+    nom_fichier VARCHAR(255) NOT NULL,
+    position INT DEFAULT 0,
+    FOREIGN KEY (bien_id) REFERENCES biens(id) ON DELETE CASCADE
+);
 --
 -- Contraintes pour la table `favoris`
 --
@@ -181,6 +221,10 @@ ALTER TABLE `question_formulaire`
   ADD CONSTRAINT `question_formulaire_ibfk_1` FOREIGN KEY (`id_client`) REFERENCES `clients` (`id`),
   ADD CONSTRAINT `question_formulaire_ibfk_2` FOREIGN KEY (`id_logement`) REFERENCES `logements` (`id`);
 COMMIT;
+
+ALTER TABLE question_formulaire
+ADD date_question DATETIME DEFAULT CURRENT_TIMESTAMP,
+ADD statut ENUM('non_lu', 'lu', 'repondu') DEFAULT 'non_lu';
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
