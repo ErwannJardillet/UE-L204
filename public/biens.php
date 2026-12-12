@@ -142,7 +142,11 @@ $nb = count($biens);
                     <p class="type"><?= htmlspecialchars($bien['type']) ?></p>
                     <p>Adresse : <?= htmlspecialchars($bien['adresse']) ?></p>
                     <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
-                    <a href="detail.php?id=<?= (int) $bien['id'] ?>">Voir le détail →</a>
+                    <?php if (!isset($_SESSION['identifiant'])){
+                        echo '<a href="connexion.php">Se connecter pour voir le détail</a>';
+                    } else {
+                        echo '<a href="detail.php?id=' . (int) $bien['id'] .'">Voir le détail →</a>';
+                    } ?>
                 </article>
             <?php endforeach; ?>
         </main>

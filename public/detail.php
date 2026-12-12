@@ -1,6 +1,12 @@
 <?php
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
+
+if (!isset($_SESSION['identifiant'])) {
+    header('Location: connexion.php');
+    exit;
+}
+
 $erreurs = [];
 $bien = null;
 $id = $_GET['id'] ?? $_POST['id'] ?? 0;
