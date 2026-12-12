@@ -121,6 +121,7 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
             <h1><?= htmlspecialchars($bien['adresse']) ?></h1>
             <p>Type : <?= htmlspecialchars($bien['type']) ?></p>
             <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
+            <p>Prix : <?= (int) $bien['prix'] ?> €</p>
 
             <div id="carouselBien" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">

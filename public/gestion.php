@@ -19,6 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $typeChoisi = $_POST['type_biens'] ?? '';
     $surface = $_POST['surface'] ?? '0';
     $adresse = $_POST['adresse'] ?? '' ;
+    $prix = $_POST['prix'] ?? '0';
+    
     if (!is_numeric($surface) || $surface<9)
         {
             $erreurs[] = "La surface est trop faible";
@@ -32,14 +34,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs[] = "L'adresse ne convient pas";
             $adresse = "";
     }
+    if (!is_numeric($prix) || $prix < 10000) {
+            $erreurs[] = "Le prix est trop faible";
+            $prix = "";
+    }
  
     if (empty($erreurs)) {
         try {
-            $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface) VALUES (:adresse, :type, :surface)");
+            $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface,prix) VALUES (:adresse, :type, :surface, :prix)");
             $requete->execute([
                 ':adresse'=> $adresse,
                 ':type' => $typeChoisi,
-                ':surface' => $surface
+                ':surface' => $surface,
+                ':prix' => $prix,
             ]);
             $message = "Le logement a bien été ajouté !";
             }
@@ -145,6 +152,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="champ">
                             <label for="surface">Surface (m2) *</label>
                             <input type="surface" placeholder="Exemple : 67" id="surface" name="surface">
+                        </div>
+
+                        <div class="champ">
+                            <label for="prix">Prix (€) *</label>
+                            <input type="number" id="prix" name="prix" value="<?php echo htmlspecialchars($bien['prix'] ?? '')?>" required>
                         </div>
 
                         <div class="champ large">

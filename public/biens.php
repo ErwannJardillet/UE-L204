@@ -31,7 +31,7 @@ if ($surfaceMin === false || !in_array($surfaceMin, $surfaces, true)) {
 // Recherche en base uniquement si les données sont valides (requête préparée)
 $biens = [];
 if (empty($erreurs)) {
-    $sql    = 'SELECT id, adresse, type, surface FROM logements WHERE surface >= :surface';
+    $sql    = 'SELECT id, adresse, type, surface, prix FROM logements WHERE surface >= :surface';
     $params = ['surface' => $surfaceMin];
 
     if ($typeChoisi !== '') {
@@ -142,6 +142,7 @@ $nb = count($biens);
                     <p class="type"><?= htmlspecialchars($bien['type']) ?></p>
                     <p>Adresse : <?= htmlspecialchars($bien['adresse']) ?></p>
                     <p>Surface : <?= (int) $bien['surface'] ?> m²</p>
+                    <p>Prix : <?= (int) $bien['prix'] ?> €</p>
                     <?php if (!isset($_SESSION['identifiant'])){
                         echo '<a href="connexion.php">Se connecter pour voir le détail</a>';
                     } else {

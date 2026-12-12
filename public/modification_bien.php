@@ -34,10 +34,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $adresse = $_POST['adresse'];
     $type_choisi = $_POST['type_biens'];
     $surface = $_POST['surface'];
+    $prix = $_POST['prix'];
+    
 
     if (!is_numeric($surface) || $surface < 9) {
         $erreurs[] = "La surface est trop faible";
         $surface = "";
+    }
+
+    if (!is_numeric($prix) || $prix < 10000) {
+        $erreurs[] = "Le prix est trop faible";
+        $prix = "";
     }
 
     // Vérification du type de bien
@@ -54,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Si aucune erreur, on modifie le logement
     if (empty($erreurs)) {
-        $requete = $pdo->prepare("UPDATE logements SET adresse =:adresse, type = :type_choisi, surface = :surface WHERE id =:id");
-        $requete->execute(['adresse' => $adresse, 'type_choisi' => $type_choisi, 'surface' => $surface, 'id' => $id]);
+        $requete = $pdo->prepare("UPDATE logements SET adresse =:adresse, type = :type_choisi, surface = :surface, prix = :prix WHERE id =:id");
+        $requete->execute(['adresse' => $adresse, 'type_choisi' => $type_choisi, 'surface' => $surface, 'prix' => $prix, 'id' => $id]);
         $message = "Le logement a bien été modifié !";
     }
 }
@@ -178,6 +185,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="champ">
                             <label for="surface">Surface (m2) *</label>
                             <input type="surface" id="surface" name="surface" value="<?php echo htmlspecialchars($bien['surface'] ?? '')?>">
+                        </div>
+
+                        <div class="champ">
+                            <label for="prix">Prix (€) *</label>
+                            <input type="number" id="prix" name="prix" value="<?php echo htmlspecialchars($bien['prix'] ?? '')?>" required>
                         </div>
 
                         <div class="champ large">
