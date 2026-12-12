@@ -199,13 +199,7 @@ INSERT INTO `logements` (`id`, `adresse`, `type`, `surface`) VALUES
 --
 -- Contraintes pour les tables déchargées
 --
-CREATE TABLE images (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    bien_id INT NOT NULL,
-    nom_fichier VARCHAR(255) NOT NULL,
-    position INT DEFAULT 0,
-    FOREIGN KEY (bien_id) REFERENCES biens(id) ON DELETE CASCADE
-);
+
 --
 -- Contraintes pour la table `favoris`
 --
