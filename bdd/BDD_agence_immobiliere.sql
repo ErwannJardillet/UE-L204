@@ -148,7 +148,17 @@ INSERT INTO `images` (`id`, `logement_id`, `nom_fichier`, `position`) VALUES
 (38, 8, 'salledebain.webp', 3),
 (39, 9, 'salon.webp', 0),
 (40, 9, 'cuisine.webp', 1),
-(41, 9, 'salledebain.webp', 3);
+(41, 9, 'salledebain.webp', 3),
+(42, 10, 'salon.webp', 0),
+(43, 10, 'cuisine.webp', 1),
+(44, 10, 'salledebain.webp', 3),
+(45, 11, 'salon.webp', 0),
+(46, 11, 'terrasse.webp', 1),
+(47, 11, 'salledebain.webp', 3),
+(48, 12, 'salon.webp', 0),
+(49, 12, 'terrasse.webp', 1),
+(50, 12, 'cuisine.webp', 2),
+(51, 12, 'salledebain.webp', 3);
 
 -- --------------------------------------------------------
 
