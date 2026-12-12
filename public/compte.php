@@ -3,8 +3,8 @@ session_start();
 
 require __DIR__ . '/../config/connexion_bdd.php';
 
-$message="";
-$message2="";
+$message_id="";
+$message_mdp="";
 
 if (!isset($_SESSION['identifiant'])) {
     header('Location: connexion.php');
@@ -25,9 +25,9 @@ if (isset($_POST['new_identifiant'])) {
     $identifiant_existant = $requete->fetch();
     
     if ($new_identifiant === $client['identifiant']) {
-        $message = "Vous avez conservé votre identifiant actuel.";
+        $message_id = "Vous avez conservé votre identifiant actuel.";
     } elseif ($identifiant_existant) {
-        $message = "Cet identifiant est déjà utilisé.";
+        $message_id = "Cet identifiant est déjà utilisé.";
     } else {
         $requete = $pdo->prepare("UPDATE clients SET identifiant =:identifiant WHERE id =:id");
         $requete->execute(['identifiant' => $new_identifiant, 'id' => $client['id']]);
@@ -37,15 +37,15 @@ if (isset($_POST['new_identifiant'])) {
     if (!empty($new_mdp)){
         if ($new_mdp === $confirmation_new_mdp){
             if (password_verify($new_mdp, $client['motdepasse'])) {
-                $message2 = "Vous avez conservé votre mot de passe actuel.";
+                $message_mdp = "Vous avez conservé votre mot de passe actuel.";
             } else {
                 $hash = password_hash($new_mdp,PASSWORD_DEFAULT);
                 $requete = $pdo->prepare("UPDATE clients SET motdepasse =:motdepasse WHERE id =:id");
                 $requete->execute(['motdepasse' => $hash, 'id' => $client['id']]);
-                $message2 = "Votre mot de passe à été modifié";
+                $message_mdp = "Votre mot de passe à été modifié";
             }
         } else {
-            $message2 = "Les mots de passe ne correspondent pas";
+            $message_mdp = "Les mots de passe ne correspondent pas";
         }
     }
 }
@@ -78,10 +78,10 @@ if (isset($_POST['new_identifiant'])) {
                         echo '<a href="favoris.php">Favoris</a>';
                     }
                     elseif (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] == 'Administrateur') {
-                        echo '<a href="gestion.php" class="actif" aria-current="page">Gestion</a>';
+                        echo '<a href="gestion.php" aria-current="page">Gestion</a>';
                     }
                 ?>
-                <a href="compte.php">Mon compte</a>
+                <a href="compte.php" class="actif">Mon compte</a>
                 <?php
                     if (isset($_SESSION['identifiant'])) {
                         echo '<a href="deconnexion.php" class="bouton-contour">
@@ -120,7 +120,7 @@ if (isset($_POST['new_identifiant'])) {
                     <li><i class="fa-solid fa-house"></i></i>Tableau de bord</li>
                     <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon profil</li></a>
                     <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
-                    <li><i class="fa-solid fa-users"></i>Gérer les utilisateurs</li>
+                    <a href="favoris.php"><li><i class="fa-solid fa-users"></i>Mes favoris</li></a>
                 </ul>
             </div>
             <div class="formulaire_nv_bien">
