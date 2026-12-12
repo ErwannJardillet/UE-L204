@@ -66,10 +66,10 @@ $nb = count($biens);
                     <a href="index.php">Accueil</a>
                     <a href="biens.php" class="actif" aria-current="page">Biens</a>
                     <?php
-                        if (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] != 'Administrateur') {
+                        if (isset($_SESSION['identifiant']) && $_SESSION['role'] != 'admin') {
                             echo '<a href="favoris.php">Favoris</a>';
                         }
-                        elseif (isset($_SESSION['identifiant']) && $_SESSION['identifiant'] == 'Administrateur') {
+                        elseif (isset($_SESSION['identifiant']) && $_SESSION['role'] == 'admin') {
                             echo '<a href="gestion.php">Gestion</a>';
                         }
                         if (isset($_SESSION['identifiant'])){
