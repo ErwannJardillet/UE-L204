@@ -25,6 +25,40 @@ if ($id_bien !== null) {
     $bien = $requete->fetch();
 }
 
+$types_biens = ["maison", "appartement", "duplex", "loft", "studio"];
+$erreurs = [];
+$message = "";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = $_POST['id'];
+    $adresse = $_POST['adresse'];
+    $type_choisi = $_POST['type_biens'];
+    $surface = $_POST['surface'];
+
+    if (!is_numeric($surface) || $surface < 9) {
+        $erreurs[] = "La surface est trop faible";
+        $surface = "";
+    }
+
+    // Vérification du type de bien
+    if (!in_array($type_choisi, $types_biens)) {
+        $erreurs[] = "Le type choisi n'existe pas";
+        $typeChoisi = "";
+    }
+
+    // Vérification de l'adresse
+    if (!is_string($adresse) || mb_strlen($adresse) < 12) {
+        $erreurs[] = "L'adresse ne convient pas";
+        $adresse = "";
+    }
+
+    // Si aucune erreur, on modifie le logement
+    if (empty($erreurs)) {
+        $requete = $pdo->prepare("UPDATE logements SET adresse =:adresse, type = :type_choisi, surface = :surface WHERE id =:id");
+        $requete->execute(['adresse' => $adresse, 'type_choisi' => $type_choisi, 'surface' => $surface, 'id' => $id]);
+        $message = "Le logement a bien été modifié !";
+    }
+}
 ?>
 
 
@@ -125,6 +159,7 @@ if ($id_bien !== null) {
                 <?php if ($bien){ ?>
                 <form method="post" action="modification_bien.php">
                     <fieldset class="encadrement_UE">
+                        <input type="hidden" name="id" value="<?php echo htmlspecialchars($bien['id']); ?>">
                         <div class="champ large">
                             <label for="Adresse">Adresse *</label>
                             <input type="text" id="adresse" name="adresse" value="<?php echo htmlspecialchars($bien['adresse'] ?? '')?>" required>
@@ -162,6 +197,13 @@ if ($id_bien !== null) {
                     </fieldset>
                 </form>
                 <?php } ?>
+                <?php if (!empty($message)): ?>
+                    <p class="confirmation"><?= htmlspecialchars($message) ?></p>
+                <?php endif; ?>
+
+                <?php foreach ($erreurs as $erreur): ?>
+                    <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
+                <?php endforeach; ?>
             </div>
         </section>
     </main>
