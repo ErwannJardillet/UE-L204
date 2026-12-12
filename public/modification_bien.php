@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!is_numeric($prix) || $prix < 10000) {
-        $erreurs[] = "Le prix est trop faible";
+        $erreurs[] = "Le prix est trop bas";
         $prix = "";
     }
 
