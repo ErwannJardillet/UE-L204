@@ -229,7 +229,17 @@ INSERT INTO `question_formulaire` (`id`, `id_client`, `id_logement`, `sujet_ques
 --
 -- Contraintes pour les tables déchargées
 --
+CREATE TABLE reponse_formulaire (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_question INT NOT NULL,
+    message_reponse TEXT NOT NULL,
+    date_reponse DATETIME DEFAULT CURRENT_TIMESTAMP,
 
+    CONSTRAINT fk_question_reponse
+    FOREIGN KEY (id_question)
+    REFERENCES question_formulaire(id)
+    ON DELETE CASCADE
+);
 --
 -- Contraintes pour la table `favoris`
 --
