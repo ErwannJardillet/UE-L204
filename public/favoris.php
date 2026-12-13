@@ -2,27 +2,27 @@
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
-if (!isset($_SESSION['identifiant'])) {
+if (!isset($_SESSION['identifiant'])) { /* Vérifie si l'utilisateur est connecté sinon il est renvoyé vers la page de connexion */
     header('Location: connexion.php');
     exit;
 }
 
-if ($_SESSION['role'] == "admin"){
+if ($_SESSION['role'] == "admin"){ /* Si l'utilisateur est admin il est redirigé vers l'index */
     header('Location: index.php');
     exit;
 }
 
     if (isset($_SESSION['identifiant'])) {
         try {
-            $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');
+            $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant'); /* préparation de la requete pour recupérer l'id du client à partir de son identifiant*/
             $requete_client->execute(['identifiant' => $_SESSION['identifiant']]);
             $client = $requete_client->fetch();
             if ($client) { 
-                $requete_fav = $pdo->prepare('SELECT logements.*, images.nom_fichier
+                $requete_fav = $pdo->prepare('SELECT logements.*, images.nom_fichier 
                 FROM favoris
                 INNER JOIN logements ON favoris.id_logement = logements.id
                 LEFT JOIN images ON images.logement_id = logements.id AND images.position = 0
-                WHERE favoris.id_client = :id_client');
+                WHERE favoris.id_client = :id_client'); /* on prépare la requête pour récuperer les informations du logemnts et la première image de son dossier en fonction de l'id du client*/
                 $requete_fav->execute(['id_client' => $client['id']]);
                 $favoris = $requete_fav->fetchAll();
             }
@@ -51,7 +51,7 @@ if ($_SESSION['role'] == "admin"){
             <nav aria-label="Navigation principale">
                 <a href="index.php">Accueil</a>
                 <a href="biens.php">Biens</a>
-                <?php
+                <?php /* Ces conditions permettent d'afficher les liens dans le menu que dans les cas nécessaires*/
                     if (isset($_SESSION['identifiant']) && $_SESSION['role'] != 'admin') {
                         echo '<a href="favoris.php" class="actif" aria-current="page">Favoris</a>';
                     }
@@ -88,10 +88,10 @@ if ($_SESSION['role'] == "admin"){
         <section class="container_fav">
             <h2>Biens enregistrés</h2>
             <?php if (!empty($favoris)): ?>
-                <?php foreach ($favoris as $bien): ?>
+                <?php foreach ($favoris as $bien): ?> 
                     <div class="card">
                         <div class="card-image">
-                            <img src="img/biens/<?= (int) $bien['id'] ?>/<?= htmlspecialchars($bien['nom_fichier']) ?>"
+                            <img src="img/biens/<?= (int) $bien['id'] ?>/<?= htmlspecialchars($bien['nom_fichier']) /*On affiche chaque bien des favoris avec son image et un bouton pour voir le détail*/?>"
                             alt="Photo du logement">
                         </div>
                         <div class="card-body">
