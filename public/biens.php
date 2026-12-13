@@ -2,6 +2,8 @@
 session_start();
 require __DIR__ . '/../config/connexion_bdd.php';
 
+
+// test 
 // Types présents en base, pour remplir le menu déroulant (requête préparée)
 $requeteTypes = $pdo->prepare('SELECT DISTINCT type FROM logements ORDER BY type');
 $requeteTypes->execute();
