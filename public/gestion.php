@@ -1,28 +1,28 @@
 <?php
 session_start();
-require __DIR__ . '/../config/connexion_bdd.php';
+require __DIR__ . '/../config/connexion_bdd.php'; /*connexion à la bdd*/
 
-if (!isset($_SESSION['identifiant'])) {
+if (!isset($_SESSION['identifiant'])) { 
     header('Location: connexion.php');
     exit;
 }
 
-if ($_SESSION['role'] != "admin") {
+if ($_SESSION['role'] != "admin") { /* uniquement pour les admins*/
     header('Location: index.php');
     exit;
 }
 
-$types_biens = ["maison", "appartement", "duplex", "loft", "studio"];
+$types_biens = ["maison", "appartement", "duplex", "loft", "studio"]; /* pour vérifier le type sélectionné*/
 $erreurs = [];
 $message = "";
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
     $typeChoisi = $_POST['type_biens'] ?? '';
     $surface = $_POST['surface'] ?? '0';
     $adresse = $_POST['adresse'] ?? '' ;
     $prix = $_POST['prix'] ?? '0';
     $description = $_POST['description'] ?? '' ;
 
-    if (!is_numeric($surface) || $surface<9)
+    if (!is_numeric($surface) || $surface<9) /*Vérifications*/
         {
             $erreurs[] = "La surface est trop faible";
             $surface = "";
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $prix = "";
     }
  
-    if (empty($erreurs)) {
+    if (empty($erreurs)) { /* si aucune erreur, on prépare la requête pour ajouter dans la table logements des infos insérées dans le formulaire*/
         try {
             $requete = $pdo->prepare("INSERT INTO logements (adresse,type,surface,prix,description) VALUES (:adresse, :type, :surface, :prix, :description)");
             $requete->execute([
