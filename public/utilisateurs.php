@@ -1,9 +1,9 @@
 <?php
 session_start();
-require __DIR__ . '/../config/connexion_bdd.php';
+require __DIR__ . '/../config/connexion_bdd.php'; /*connexion bdd*/
 // verif administrateur
 if (!isset($_SESSION['identifiant']) || $_SESSION['role'] != "admin") {
-    header('Location: index.php');
+    header('Location: index.php'); /*uniquement admin*/
     exit;
 }
 
@@ -13,10 +13,10 @@ $message = "";
 // Traitement de la réponse
 if (isset($_POST['envoyer_reponse'])) {
 
-    $id_question = $_POST['id_question'];
-    $messageReponse = trim($_POST['message_reponse']);
+    $id_question = $_POST['id_question']; /*recupere l'id de la question*/
+    $messageReponse = trim($_POST['message_reponse']);/*recupere le message dans le champ reponse*/
 
-    if (!empty($messageReponse)) {
+    if (!empty($messageReponse)) { /*si le message n'est ps vide, on insere dans la table reponse_formulaire l'id de la question, et le message*/
         try {
         $requete_mess = $pdo->prepare('
             INSERT INTO reponse_formulaire (id_question, message_reponse)
@@ -32,14 +32,14 @@ if (isset($_POST['envoyer_reponse'])) {
 
 }
 catch (PDOException $e) {
-    $erreurs[] = "Une erreur est survenue lors de l'envoi de la réponse.";
+    $erreurs[] = "Une erreur est survenue lors de l'envoi de la réponse."; /*si problème avec la requete*/
 }
     }
     else {
-        $erreurs[] = "La réponse ne peut pas être vide.";
+        $erreurs[] = "La réponse ne peut pas être vide."; /*message d'erreur si le message reponsé est vide*/
     }
 }
-try {
+try { /*permet de récuperer les messages des clients avec les infos necessaire et leur identifiant*/
     $requete = $pdo->prepare('SELECT question_formulaire.*, clients.identifiant FROM question_formulaire
     INNER JOIN clients ON question_formulaire.id_client = clients.id');
     $requete->execute();
