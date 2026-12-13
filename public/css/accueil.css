@@ -1,13 +1,16 @@
 *, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
 
-/* Styles propres à la page d'accueil (le reste est dans style.css) */
+/* ==========================================================================
+   accueil.css : page d'accueil (index.php), maquette 01
+   (en-tête, pied de page, cartes et couleurs : style.css)
+   ========================================================================== */
 
 /* Bandeau d'accueil */
 .hero {
-    min-height: 355px;
+    min-height: 340px;
     display: flex;
     align-items: center;
-    padding: var(--e5) 0;
+    padding: 36px 0;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -20,7 +23,7 @@
 
 .hero-texte {
     position: relative;
-    max-width: 540px;
+    max-width: 560px;
 }
 
 /* Voile crème doux, calé sur le bloc de texte : sa fin de dégradé suit toujours le bord du texte */
@@ -35,24 +38,33 @@
     background: linear-gradient(90deg, var(--fond) 0, rgba(var(--fond-rgb), .92) calc(100% - 280px), rgba(var(--fond-rgb), .55) calc(100% - 140px), rgba(var(--fond-rgb), 0) 100%);
 }
 
+/* Coupures de lignes de la maquette : « …qui / vous ressemble », « …à Limoges / et ses environs » */
+.hero-texte h1 {
+    line-height: 1;
+    text-wrap: wrap;
+}
+
 .hero-description {
-    margin: var(--e3) 0 var(--e4);
+    max-width: 455px;
+    margin: 16px 0 26px;
     font-size: 1.125rem;
+    line-height: 1.5;
 }
 
 /* Sections */
 .section {
-    padding-top: var(--e5);
+    padding-top: 44px;
 }
 
 .section:last-child {
-    padding-bottom: var(--e5);
+    padding-bottom: 56px;
 }
 
 .ligne {
     display: flex;
     align-items: flex-start;
     gap: var(--e2);
+    font-size: 1.0625rem;
 }
 
 .ligne .icone {

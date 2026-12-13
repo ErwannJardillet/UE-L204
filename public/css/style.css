@@ -1,20 +1,37 @@
 *, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
 
+/* ==========================================================================
+   style.css : feuille commune à toutes les pages
+   Charte tirée de docs/Maquettes_agence_immobiliere.docx : fond crème,
+   accent doré, titres serif (Newsreader), texte sans-serif (Nunito Sans).
+   Contient aussi ce qui sert à plusieurs pages (menu latéral de l'espace
+   compte / gestion) et la page détail, qui n'a pas de feuille dédiée.
+   ========================================================================== */
+
 :root {
+    /* Couleurs */
     --fond: #fbf6ef;
     --fond-rgb: 251, 246, 239;
     --texte: #231f1b;
     --texte-doux: #4a423a;
-    --or: #8f6228;
-    --or-fonce: #7a5220;
+    --texte-pale: #6b645d;
+    --or: #8e6a35;
+    --or-rgb: 142, 106, 53;
+    --or-fonce: #765629;
     --or-clair: #f3e3c8;
+    --creme: #f3e8dc;
     --trait: #c9a56b;
     --sombre: #232120;
     --sombre-texte: #f1ebe2;
     --carte: #fffdf9;
     --carte-bord: #e8dfd2;
+    --champ-bord: #dcd0c2;
     --erreur: #b3261e;
+    --succes: #2e6b3c;
     --blanc: #fff;
+    --ombre: 0 1px 2px rgba(60, 40, 10, .04), 0 6px 20px rgba(60, 40, 10, .06);
+
+    /* Typographies */
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -24,14 +41,51 @@
     --e3: 24px;
     --e4: 32px;
     --e5: 48px;
+
+    /* Largeur du contenu ; --marge aligne un bloc pleine largeur sur .conteneur */
+    --largeur: 1452px;
+    --marge: max(var(--e3), calc((100% - var(--largeur)) / 2 + var(--e3)));
+
+    /* Bandeau sombre des pages « Mon compte » et « Gestion » (maquettes 05 et 07) */
+    --bandeau-sombre:
+        linear-gradient(90deg, rgba(24, 19, 13, .94) 0, rgba(24, 19, 13, .84) 30%, rgba(24, 19, 13, .4) 58%, rgba(24, 19, 13, .06) 100%),
+        url("../img/villa-coucher-soleil.png") center 35% / cover no-repeat;
+
+    /* Icônes en trait (SVG), utilisées en image de fond */
+    --ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E");
+    --ic-surface: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E");
+    --ic-euro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h11M4 14h9'/%3E%3Cpath d='M19 6.3A7.5 7.5 0 0 0 14 4.5c-4.2 0-7.5 3.4-7.5 7.5s3.3 7.5 7.5 7.5a7.5 7.5 0 0 0 5-1.8'/%3E%3C/svg%3E");
+    --ic-maison: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E");
+    --ic-calques: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 8 12 13l9.5-5L12 3z'/%3E%3Cpath d='m2.5 12.5 9.5 5 9.5-5'/%3E%3Cpath d='m2.5 17 9.5 5 9.5-5'/%3E%3C/svg%3E");
+    --ic-utilisateur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E");
+    --ic-cadenas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+    --ic-document: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6M9 9h2'/%3E%3C/svg%3E");
+    --ic-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-4.5-4.5L7 20'/%3E%3C/svg%3E");
+    --ic-image-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.8'/%3E%3Cpath d='m20 15-4-4-9 9'/%3E%3Cpath d='M19 2.5v6M16 5.5h6'/%3E%3C/svg%3E");
+    --ic-coeur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e6a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E");
+    --ic-chevron-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f1b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --ic-chevron-gauche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f1b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+    --ic-chevron-droite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f1b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    --ic-loupe-blanc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    --ic-plus-blanc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    --ic-check-blanc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    --ic-mail-blanc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3.5 6.5 8.5 6 8.5-6'/%3E%3C/svg%3E");
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     background: var(--fond);
     color: var(--texte);
     font-family: var(--sans);
     font-size: 1rem;
     line-height: 1.5;
+}
+
+/* Le contenu pousse le pied de page en bas de l'écran */
+main {
+    flex: 1 0 auto;
 }
 
 a {
@@ -42,13 +96,14 @@ a {
 a:focus-visible,
 button:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
     outline: 3px solid var(--or);
     outline-offset: 3px;
 }
 
 .conteneur {
-    max-width: 1452px;
+    max-width: var(--largeur);
     margin: 0 auto;
     padding: 0 var(--e3);
 }
@@ -81,37 +136,45 @@ h1 {
     color: var(--or);
 }
 
-/* En-tête */
+/* ==========================================================================
+   En-tête
+   ========================================================================== */
 .entete {
-    padding: var(--e2) 0;
+    padding: 14px 0;
+    background: var(--fond);
 }
 
 .entete-contenu {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--e2);
+    gap: var(--e1) var(--e4);
 }
 
 .logo {
+    padding: 3px 0 3px 18px;
+    border-left: 2px solid var(--or);
     font-family: var(--serif);
-    font-size: 1.75rem;
+    font-size: 1.875rem;
     font-weight: 500;
     line-height: 1.1;
-    border-left: 2px solid var(--or);
-    padding-left: var(--e2);
+    white-space: nowrap;
 }
 
 .entete nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--e4);
+    gap: 4px 40px;
 }
 
 .entete nav a {
     display: inline-flex;
     align-items: center;
+    gap: var(--e1);
     min-height: 44px;
+    font-size: 1.0625rem;
     font-weight: 600;
     border-bottom: 2px solid transparent;
     transition: color .2s ease, border-color .2s ease, background-color .2s ease;
@@ -126,9 +189,9 @@ h1 {
     border-bottom-color: var(--or);
 }
 
+/* « Connexion » : bouton à contour avec icône */
 .entete nav a.bouton-contour {
-    gap: var(--e1);
-    padding: 0 var(--e3);
+    padding: 0 22px 0 18px;
     border: 1px solid var(--texte);
     border-radius: 4px;
 }
@@ -139,7 +202,22 @@ h1 {
     color: var(--texte);
 }
 
-/* Boutons */
+/* « Déconnexion » : simple lien avec icône (maquettes 05 à 07) */
+.entete nav a[href="deconnexion.php"] {
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+}
+
+.entete nav a[href="deconnexion.php"]:hover {
+    background: none;
+    color: var(--or);
+}
+
+/* ==========================================================================
+   Boutons, titres, cartes, messages
+   ========================================================================== */
 .bouton {
     display: inline-flex;
     align-items: center;
@@ -149,9 +227,10 @@ h1 {
     background: var(--or);
     color: var(--blanc);
     font: inherit;
+    font-size: 1.0625rem;
     font-weight: 600;
     border: 0;
-    border-radius: 3px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color .2s ease;
 }
@@ -160,12 +239,11 @@ h1 {
     background: var(--or-fonce);
 }
 
-/* Titres de section */
 .surtitre {
     display: flex;
     align-items: center;
     gap: var(--e2);
-    margin-bottom: var(--e3);
+    margin-bottom: 20px;
     color: var(--or);
     font-size: .8125rem;
     font-weight: 700;
@@ -199,7 +277,6 @@ h1 {
     background: var(--trait);
 }
 
-/* Cartes de biens */
 .grille {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -214,17 +291,17 @@ h1 {
     background: var(--carte);
     border: 1px solid var(--carte-bord);
     border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(60, 40, 10, .06);
+    box-shadow: var(--ombre);
 }
 
 .etiquette {
     align-self: flex-start;
-    padding: 6px var(--e2);
+    padding: 6px 14px;
     background: var(--or-clair);
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: .8125rem;
     font-weight: 700;
-    letter-spacing: .06em;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
@@ -240,56 +317,36 @@ h1 {
     text-decoration: underline;
 }
 
-/* Messages */
-.erreur {
+.erreur,
+.confirmation {
     margin: var(--e2) 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.erreur {
     color: var(--erreur);
-    font-weight: 600;
+    background: #fbeeec;
+    border: 1px solid #efcdc9;
 }
 
-/* Page « Biens » */
-.intro {
-    padding: var(--e5) 0 var(--e3);
+.confirmation {
+    color: var(--succes);
+    background: #eef5ef;
+    border: 1px solid #cfe2d4;
 }
 
-.intro p:last-child {
-    margin-top: var(--e2);
-    color: var(--texte-doux);
-}
-
-.filtres {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--e3);
-    margin-bottom: var(--e4);
-}
-
-.filtres label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-weight: 600;
-}
-
-.filtres select {
-    min-height: 48px;
-    padding: 0 var(--e2);
-    background: var(--carte);
-    color: var(--texte);
-    font: inherit;
-    border: 1px solid var(--trait);
-    border-radius: 3px;
-}
-
-.resultats {
-    padding-bottom: var(--e5);
-}
-
-/* Pied de page */
-.pied {
+/* ==========================================================================
+   Pied de page
+   ========================================================================== */
+.pied,
+body > footer {
     background: var(--sombre);
     color: var(--sombre-texte);
+}
+
+.pied {
     padding: var(--e3) 0;
 }
 
@@ -308,20 +365,510 @@ h1 {
     font-size: .875rem;
 }
 
+/* Pied de page sans classe (biens.php, connexion.php, inscription.php) */
+body > footer:not(.pied) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--e2);
+    padding: var(--e3) var(--marge);
+}
+
+body > footer:not(.pied) p:first-child {
+    padding: 3px 0 3px 18px;
+    border-left: 2px solid var(--or);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+body > footer:not(.pied) p:last-child {
+    font-size: .875rem;
+}
+
+/* ==========================================================================
+   Espace compte / gestion : menu latéral + carte (maquettes 05 et 07)
+   Pages : compte, suppression, gestion, modification_bien, utilisateurs, messagerie
+   ========================================================================== */
+main > .container {
+    display: grid;
+    grid-template-columns: minmax(240px, 330px) minmax(0, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: var(--largeur);
+    margin: 0 auto;
+    padding: 28px var(--e3) 64px;
+}
+
+.menu_gauche,
+.formulaire_nv_bien,
+.messagerie {
+    background: var(--carte);
+    border: 1px solid var(--carte-bord);
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+}
+
+.menu_gauche {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+}
+
+.admin_gauche {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 10px 22px;
+}
+
+.admin_gauche i {
+    color: var(--or);
+}
+
+.admingauche_p2 {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Nom affiché : « Administrateur » (span) ou l'identifiant (p) quand le span est vide */
+.admingauche_p2 span,
+.admingauche_p2 span:empty ~ p {
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--texte);
+    overflow-wrap: anywhere;
+}
+
+.admingauche_p2 span:empty {
+    display: none;
+}
+
+.admingauche_p2 p {
+    color: var(--texte-pale);
+}
+
+#hr_menugauche {
+    height: 1px;
+    margin: 0 0 18px;
+    border: 0;
+    background: var(--carte-bord);
+}
+
+.menu_gauche ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+}
+
+.menu_gauche li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 52px;
+    padding: 10px 16px 10px 20px;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    transition: background-color .2s ease;
+}
+
+.menu_gauche li i {
+    flex: none;
+    width: 22px;
+    color: var(--or);
+    font-size: 1.125rem;
+    text-align: center;
+}
+
+.menu_gauche a:hover li:not(.menu_gauche_actuel) {
+    background: #f7efe5;
+}
+
+.menu_gauche li.menu_gauche_actuel {
+    background: var(--creme);
+    border-left-color: var(--or);
+    font-weight: 700;
+}
+
+.formulaire_nv_bien,
+.messagerie {
+    min-width: 0;
+    padding: 32px 36px 36px;
+}
+
+.intro_formulaire,
+.intro_messagerie {
+    margin-bottom: 28px;
+}
+
+.intro_formulaire h2,
+.intro_messagerie h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.intro_formulaire p {
+    margin-top: 8px;
+    color: var(--texte-pale);
+    font-size: 1.125rem;
+}
+
+/* ==========================================================================
+   Page « Détail d'un bien » (detail.php) : maquette 06
+   detail.php charge Bootstrap (carrousel) puis uniquement cette feuille :
+   les règles visent la section qui contient #carouselBien.
+   Ordre du HTML : h1, p type, p surface, p prix, carrousel, p description,
+   formulaire favoris, <br>, formulaire question, div des erreurs.
+   ========================================================================== */
+main:has(#carouselBien) {
+    padding: var(--e5) var(--marge) 64px;
+}
+
+section:has(> #carouselBien) {
+    display: grid;
+    grid-template-columns: minmax(0, 57%) 40px auto minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr auto auto;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 40px 32px 28px;
+    background: var(--carte);
+    border: 1px solid var(--carte-bord);
+    border-radius: 18px;
+    box-shadow: 0 2px 6px rgba(60, 40, 10, .05), 0 24px 60px rgba(60, 40, 10, .09);
+}
+
+/* Galerie à gauche */
+#carouselBien {
+    grid-column: 1;
+    grid-row: 1 / 7;
+    align-self: start;
+}
+
+#carouselBien .carousel-inner {
+    aspect-ratio: 3 / 2;
+    background: var(--creme);
+    border-radius: 12px;
+}
+
+#carouselBien .carousel-item {
+    height: 100%;
+}
+
+#carouselBien .carousel-item img {
+    height: 100%;
+    object-fit: cover;
+}
+
+#carouselBien .carousel-control-prev,
+#carouselBien .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: 46px;
+    height: 46px;
+    margin: -23px 18px 0;
+    background: rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+    opacity: 1;
+    transition: background-color .2s ease;
+}
+
+#carouselBien .carousel-control-prev:hover,
+#carouselBien .carousel-control-next:hover {
+    background: var(--blanc);
+}
+
+#carouselBien .carousel-control-prev-icon,
+#carouselBien .carousel-control-next-icon {
+    width: 22px;
+    height: 22px;
+    background-size: contain;
+}
+
+#carouselBien .carousel-control-prev-icon {
+    background-image: var(--ic-chevron-gauche);
+}
+
+#carouselBien .carousel-control-next-icon {
+    background-image: var(--ic-chevron-droite);
+}
+
+/* Informations à droite */
+section:has(> #carouselBien) > p {
+    margin: 0;
+}
+
+section:has(> #carouselBien) > br {
+    display: none;
+}
+
+/* Type : étiquette au-dessus du titre */
+section:has(> #carouselBien) > p:nth-of-type(1) {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    justify-self: start;
+    margin: 4px 0 14px;
+    padding: 3px 12px;
+    background: var(--or-clair);
+    border-radius: 6px;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+section:has(> #carouselBien) > h1 {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    margin: 0 0 18px;
+    font-size: clamp(1.875rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+}
+
+/* Surface | Prix, sur une ligne avec icônes */
+section:has(> #carouselBien) > p:nth-of-type(2),
+section:has(> #carouselBien) > p:nth-of-type(3) {
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.0625rem;
+}
+
+section:has(> #carouselBien) > p:nth-of-type(2) {
+    grid-column: 3;
+}
+
+section:has(> #carouselBien) > p:nth-of-type(3) {
+    grid-column: 4;
+    margin-left: 24px;
+    padding-left: 24px;
+    border-left: 1px solid var(--carte-bord);
+}
+
+section:has(> #carouselBien) > p:nth-of-type(2)::before,
+section:has(> #carouselBien) > p:nth-of-type(3)::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 24px;
+    background: var(--ic-surface) center / contain no-repeat;
+}
+
+section:has(> #carouselBien) > p:nth-of-type(3)::before {
+    background-image: var(--ic-euro);
+}
+
+/* Description */
+section:has(> #carouselBien) > p:nth-of-type(4) {
+    grid-column: 3 / 5;
+    grid-row: 4;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--carte-bord);
+    color: var(--texte-doux);
+    font-size: .9375rem;
+    line-height: 1.65;
+}
+
+/* Bouton « Ajouter aux favoris » (contour + cœur) */
+section:has(> #carouselBien) > form:nth-of-type(1) {
+    grid-column: 3 / 5;
+    grid-row: 5;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--carte-bord);
+}
+
+section:has(> #carouselBien) button[name="favoris"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 26px;
+    background: transparent;
+    color: var(--texte);
+    border: 1px solid var(--champ-bord);
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+section:has(> #carouselBien) button[name="favoris"]::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--ic-coeur) center / contain no-repeat;
+}
+
+section:has(> #carouselBien) button[name="favoris"]:hover {
+    background: var(--or-clair);
+    border-color: var(--or);
+}
+
+/* Formulaire « Une question ? » sur toute la largeur de la carte */
+section:has(> #carouselBien) > form:nth-of-type(2) {
+    grid-column: 1 / -1;
+    grid-row: 7;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 18px 28px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--carte-bord);
+}
+
+section:has(> #carouselBien) > form:nth-of-type(2) h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+section:has(> #carouselBien) > form:nth-of-type(2) > div:last-child {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+section:has(> #carouselBien) label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+section:has(> #carouselBien) input[type="text"],
+section:has(> #carouselBien) textarea {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 16px;
+    background: var(--carte);
+    color: var(--texte);
+    border: 1px solid var(--champ-bord);
+    border-radius: 6px;
+    font: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+section:has(> #carouselBien) textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+section:has(> #carouselBien) input[type="text"]:focus,
+section:has(> #carouselBien) textarea:focus {
+    outline: none;
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(var(--or-rgb), .18);
+}
+
+section:has(> #carouselBien) button[name="formulaire_question"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 30px;
+    background: var(--or);
+    color: var(--blanc);
+    border: 0;
+    border-radius: 6px;
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+section:has(> #carouselBien) button[name="formulaire_question"]::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--ic-mail-blanc) center / contain no-repeat;
+}
+
+section:has(> #carouselBien) button[name="formulaire_question"]:hover {
+    background: var(--or-fonce);
+}
+
+section:has(> #carouselBien) > div:last-child {
+    grid-column: 1 / -1;
+    grid-row: 8;
+}
+
+/* ==========================================================================
+   Adaptations écran
+   ========================================================================== */
+@media (max-width: 900px) {
+    main > .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--e3);
+    }
+
+    .formulaire_nv_bien,
+    .messagerie {
+        padding: 24px;
+    }
+
+    /* Détail : une seule colonne, l'étiquette du type passe au-dessus du titre */
+    main:has(#carouselBien) {
+        padding-top: var(--e3);
+    }
+
+    section:has(> #carouselBien) {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    section:has(> #carouselBien) > p:nth-of-type(1) {
+        order: -1;
+        align-self: flex-start;
+    }
+
+    section:has(> #carouselBien) > p:nth-of-type(3) {
+        margin: 8px 0 0;
+        padding: 0;
+        border: 0;
+    }
+
+    #carouselBien {
+        margin-top: 20px;
+    }
+
+    section:has(> #carouselBien) > form:nth-of-type(2) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 700px) {
+    :root {
+        --marge: var(--e2);
+    }
+
     .conteneur {
         padding: 0 var(--e2);
     }
 
     .entete-contenu,
-    .pied-contenu {
+    .pied-contenu,
+    body > footer:not(.pied) {
         flex-direction: column;
         align-items: flex-start;
     }
 
     .entete nav {
-        gap: var(--e3);
-        flex-wrap: wrap;
+        gap: 4px var(--e3);
     }
 
     .logo {
@@ -335,6 +882,10 @@ h1 {
 
     .carte {
         padding: var(--e3);
+    }
+
+    main > .container {
+        padding: var(--e3) var(--e2) var(--e5);
     }
 }
 

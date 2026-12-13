@@ -1,43 +1,319 @@
 *, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
 
-body {
-    font-family: sans-serif;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px;
+/* ==========================================================================
+   biens.css : page « Nos biens disponibles » (biens.php), maquette 02
+   (en-tête, pied de page et couleurs : style.css)
+   La page n'a pas de .conteneur : --marge aligne chaque bloc sur l'en-tête.
+   ========================================================================== */
+
+main {
+    padding-bottom: 64px;
 }
 
-header, nav, footer, .filtres {
+/* ---------- Bandeau : texte sur voile crème, photo à droite ---------- */
+.intro {
+    padding: 52px var(--marge) 64px;
+    background:
+        linear-gradient(90deg,
+            var(--fond) 0,
+            rgba(var(--fond-rgb), .96) calc(var(--marge) + 300px),
+            rgba(var(--fond-rgb), .7) calc(var(--marge) + 560px),
+            rgba(var(--fond-rgb), 0) calc(var(--marge) + 840px)),
+        url("../img/villa-lever-soleil.png") right 40% / cover no-repeat;
+}
+
+/* « AGENCE IMMOBILIÈRE » : même style que .surtitre */
+.intro p:first-child {
     display: flex;
-    gap: 20px;
     align-items: center;
-}
-
-header, footer {
-    justify-content: space-between;
-    padding: 20px 0;
-}
-
-.actif {
-    font-weight: bold;
-}
-
-.intro, .filtres, h2 {
-    margin: 20px 0;
-}
-
-.bien {
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin-bottom: 15px;
-}
-
-.erreur {
-    color: red;
-    margin: 10px 0;
-}
-
-.type {
-    font-weight: bold;
+    gap: var(--e2);
+    color: var(--or);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .12em;
     text-transform: uppercase;
+}
+
+.intro p:first-child::after {
+    content: "";
+    width: 110px;
+    height: 1px;
+    background: var(--trait);
+}
+
+.intro h1 {
+    max-width: 680px;
+    margin-top: 20px;
+}
+
+.intro p:last-child {
+    max-width: 470px;
+    margin-top: 16px;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+/* ---------- Barre de recherche ---------- */
+.filtres {
+    display: flex;
+    align-items: center;
+    gap: 46px;
+    margin: 26px var(--marge) 0;
+    padding: 18px 28px 18px 38px;
+    background: var(--carte);
+    border: 1px solid var(--carte-bord);
+    border-radius: 8px;
+    box-shadow: var(--ombre);
+}
+
+/* Chaque label devient une boîte : icône à gauche, petit libellé, valeur, chevron */
+.filtres label {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 9px 18px 9px 68px;
+    border: 1px solid var(--champ-bord);
+    border-radius: 6px;
+    background: var(--fond) var(--ic-calques) no-repeat 22px center / 28px;
+    color: var(--texte);
+    font-size: .8125rem;
+    line-height: 1.25rem;
+    transition: border-color .2s ease;
+}
+
+.filtres label:nth-of-type(2) {
+    background-image: var(--ic-surface);
+}
+
+.filtres label:hover {
+    border-color: var(--trait);
+}
+
+/* Trait vertical entre les deux listes */
+.filtres label + label::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: -24px;
+    width: 1px;
+    background: var(--carte-bord);
+}
+
+/* La liste recouvre toute la boîte (marges négatives) : un clic n'importe où l'ouvre */
+.filtres select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: calc(100% + 86px);
+    margin: calc(-9px - 1.25rem) -18px -9px -68px;
+    padding: calc(9px + 1.25rem) 46px 9px 68px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent var(--ic-chevron-bas) no-repeat right 18px center / 18px;
+    color: var(--texte);
+    font: inherit;
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+    cursor: pointer;
+}
+
+.filtres button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-width: 250px;
+    min-height: 56px;
+    padding: 0 32px;
+    background: var(--or);
+    color: var(--blanc);
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.filtres button::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: var(--ic-loupe-blanc) center / contain no-repeat;
+}
+
+.filtres button:hover {
+    background: var(--or-fonce);
+}
+
+/* ---------- « N biens disponibles » + messages ---------- */
+main > h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    margin: 36px var(--marge) 20px;
+    font-family: var(--serif);
+    font-size: clamp(1.625rem, 3vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+main > h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--trait);
+}
+
+main > p,
+main > .erreur {
+    margin-inline: var(--marge);
+}
+
+/* ---------- Carte d'un bien : informations | trait | bouton ---------- */
+.bien {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px auto;
+    grid-template-rows: repeat(4, auto);
+    align-items: center;
+    column-gap: 56px;
+    row-gap: 10px;
+    margin: 0 var(--marge) 20px;
+    padding: 26px 44px 26px 40px;
+    background: var(--carte);
+    border: 1px solid var(--carte-bord);
+    border-radius: 8px;
+    box-shadow: var(--ombre);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.bien:hover {
+    border-color: #dccdb8;
+    box-shadow: 0 2px 4px rgba(60, 40, 10, .05), 0 12px 28px rgba(60, 40, 10, .09);
+}
+
+.bien > p {
+    grid-column: 1;
+}
+
+.bien::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    background: var(--carte-bord);
+}
+
+.bien .type {
+    justify-self: start;
+    margin-bottom: 4px;
+    padding: 5px 14px;
+    background: var(--or-clair);
+    border-radius: 4px;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Adresse, surface, prix : une icône dorée devant chaque ligne */
+.bien > p:not(.type) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.0625rem;
+}
+
+.bien > p:not(.type)::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 22px;
+    background: var(--ic-pin) center / contain no-repeat;
+}
+
+.bien > p:nth-of-type(3)::before {
+    background-image: var(--ic-surface);
+}
+
+.bien > p:nth-of-type(4)::before {
+    background-image: var(--ic-euro);
+}
+
+.bien > a {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 28px;
+    background: var(--or);
+    color: var(--blanc);
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s ease;
+}
+
+.bien > a:hover {
+    background: var(--or-fonce);
+}
+
+/* ---------- Adaptations écran ---------- */
+@media (max-width: 1000px) {
+    .filtres {
+        flex-wrap: wrap;
+        gap: var(--e2);
+        padding: 18px;
+    }
+
+    .filtres label {
+        flex: 1 1 260px;
+    }
+
+    .filtres label + label::before {
+        display: none;
+    }
+
+    .filtres button {
+        flex: 1 1 100%;
+    }
+
+    .bien {
+        column-gap: 32px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 700px) {
+    .intro {
+        padding: 36px var(--marge) 40px;
+        background:
+            linear-gradient(180deg, rgba(var(--fond-rgb), .95) 0%, rgba(var(--fond-rgb), .85) 60%, rgba(var(--fond-rgb), .55) 100%),
+            url("../img/villa-lever-soleil.png") 75% center / cover no-repeat;
+    }
+
+    .bien {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        padding: 20px;
+    }
+
+    .bien::after {
+        display: none;
+    }
+
+    .bien > a {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        margin-top: 8px;
+        white-space: normal;
+    }
 }

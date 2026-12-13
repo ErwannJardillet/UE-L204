@@ -1,393 +1,199 @@
 *, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
 
+/* ==========================================================================
+   utilisateurs.css : messagerie (utilisateurs.php côté administrateur,
+   messagerie.php côté client). Même mise en page que les maquettes 05 et 07 :
+   bandeau sombre, puis menu latéral et carte (ces deux-là sont dans style.css).
+   ========================================================================== */
+
+/* ---------- Bandeau sombre ---------- */
 .hero {
-    min-height: 200px;
     display: flex;
     align-items: center;
-    padding: var(--e5) 0;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: url("../img/villa-coucher-soleil.png") right center / cover no-repeat;
+    min-height: 216px;
+    padding: 40px 0;
+    background: var(--bandeau-sombre);
+    color: var(--blanc);
 }
 
 .hero .conteneur {
     width: 100%;
 }
 
-.hero-texte {
-    position: relative;
-    max-width: 500px;
-    color:#e8dfd2;
+.hero .surtitre {
+    margin-bottom: 18px;
+    color: #dcc08f;
 }
 
-/* Voile crème doux, calé sur le bloc de texte : sa fin de dégradé suit toujours le bord du texte */
-.hero-texte:before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: -200px;
-    bottom: -200px;
-    left: -100vw;
-    right: -260px;
-    background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, .85) 0,
-    rgba(0, 0, 0, .70) calc(100% - 280px),
-    rgba(0, 0, 0, .45) calc(100% - 140px),
-    rgba(0, 0, 0, 0) 100%
-    );
+.hero .surtitre::after {
+    background: rgba(220, 192, 143, .55);
 }
 
-.container {
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: 20px;
-    padding-left: 50px;
-    padding-right: 50px;
-}
-.menu_gauche {
-    margin-top: 50px;
-    max-width: 300px;
-    background: #fffdf9;
-    border : 2px solid #e8dfd2;
-    border-radius: 12px;
-    padding: 40px;
-    box-shadow: 0 4px 20px rgba(68, 42, 24, 0.08);;
-    display: flex;
-    flex-direction: column;
-}
-.menu_gauche ul {
-  margin-top: 15px;
-}
-.menu_gauche li {
-    padding: 12px;
-    font-family: var(--sans);
-    font-size: 1.05rem;
-    list-style: none;
-}
-.menu_gauche li i{
-    margin-right: 12px;
-}
-.menu_gauche_actuel {
-  background-color: #F3E7DA;
-  border: none;
-  border-left: 4px solid #976C3C;
-  border-radius: 10px;
-}
-.menu_gauche li:hover{
-  background-color: #F3E7DA;
-  border: none;
-  border-radius: 10px;
-  transition: 0.2s;
-}
-.admin_gauche {
-  display: flex;
-  justify-content: space-around;
-}
-.admin_gauche span{
-  font-size: 1.3rem;
-  font-weight: bold;
-  margin-bottom: 4px;
-}
-.admingauche_p2 {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding:10px;
-  margin-left: 5px;
-}
-#hr_menugauche{
-  width: 90%;
-  margin: 1px auto;
-  border: none;
-  border-top: 2px solid #eed6bf;
-}
-i {
-  color:#976C3C;
-}
-/* MESSAGERIE */
-
+/* ---------- Carte de la messagerie ---------- */
 .messagerie {
-    margin-top: 50px;
-    width: 90%;
-    min-width: 0;
-    background: #fffdf9;
-    border: 2px solid #e8dfd2;
-    box-shadow: 0 4px 20px rgba(68, 42, 24, 0.08);
-    border-radius: 12px;
+    padding: 0;
     overflow: hidden;
 }
 
 .intro_messagerie {
-    margin-top: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #eed6bf;
+    margin: 0;
+    padding: 30px 36px 22px;
+    border-bottom: 1px solid var(--carte-bord);
 }
 
-.intro_messagerie h2 {
-    font-size: 1.7rem;
-    margin-bottom: 10px;
-    text-align: center;
+.aucun_message {
+    padding: 28px 36px;
+    color: var(--texte-pale);
 }
-
-.intro_messagerie p {
-    color: var(--texte-doux);
-}
-
-/* Liste des messages */
 
 .message {
-    padding: 22px 25px;
-    border-bottom: 1px solid #eed6bf;
-    transition: background 0.2s;
+    padding: 24px 36px;
+    border-bottom: 1px solid var(--carte-bord);
+    transition: background-color .2s ease;
 }
 
 .message:last-child {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
 .message:hover {
-    background: #FBF4EF;
+    background: #fdf9f3;
 }
 
 .message_entete {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 15px;
+    align-items: flex-start;
+    gap: var(--e2);
     margin-bottom: 12px;
 }
 
 .message_entete h3 {
-    font-size: 1.05rem;
-    margin-bottom: 5px;
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
 }
 
-.message_entete span {
-    font-size: 0.85rem;
-    color: #92745e;
+/* « Logement n°… » : petite étiquette */
+.message_entete div span {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 10px;
+    background: var(--or-clair);
+    border-radius: 4px;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+.date_message {
+    color: var(--texte-pale);
+    font-size: .875rem;
+    white-space: nowrap;
 }
 
 .message h4 {
-    font-size: 1rem;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    font-size: 1.0625rem;
+    font-weight: 700;
 }
 
 .message_apercu {
-    color: #8b817a;
-    font-size: 0.9rem;
-    white-space: normal;
-    overflow: visible;
+    margin-bottom: 16px;
+    color: var(--texte-doux);
+    font-size: .9375rem;
+    line-height: 1.6;
     overflow-wrap: anywhere;
-    margin-bottom: 15px;
-    line-height: 1.5;
 }
 
-.message .bouton_repondre {
-    width: auto;
-    padding: 9px 18px;
-    font-size: 14px;
+.message_apercu strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--texte);
+}
+
+/* ---------- Bouton « Répondre » et formulaire de réponse ---------- */
+.bouton_repondre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 22px;
+    background: var(--or);
+    color: var(--blanc);
+    border: 0;
+    border-radius: 4px;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.bouton_repondre:hover {
+    background: var(--or-fonce);
 }
 
 .form_reponse {
-    margin-top: 20px;
-    padding: 25px;
-    background: #fffdf9;
-    border: 1px solid #e8dfd2;
-    border-radius: 10px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 22px;
+    background: var(--fond);
+    border: 1px solid var(--carte-bord);
+    border-radius: 8px;
 }
+
 .form_reponse[hidden] {
     display: none;
 }
+
 .form_reponse label {
-    font-weight: 600;
-    color: #5c4030;
-    font-size: 15px;
+    font-weight: 700;
 }
 
 .form_reponse textarea {
     width: 100%;
     min-height: 120px;
-    padding: 12px 15px;
-    border: 1px solid #d8c6b5;
-    border-radius: 8px;
-    background: white;
-    font-family: inherit;
-    font-size: 14px;
+    padding: 12px 16px;
+    background: var(--carte);
+    color: var(--texte);
+    border: 1px solid var(--champ-bord);
+    border-radius: 6px;
+    font: inherit;
     resize: vertical;
-    outline: none;
-    margin: 0;
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .form_reponse textarea:focus {
-    border-color: #9b7658;
-    box-shadow: 0 0 0 2px rgba(155, 118, 88, 0.12);
+    outline: none;
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(var(--or-rgb), .18);
 }
-.bouton_repondre {
-    width: fit-content;
+
+.form_reponse .bouton_repondre {
     align-self: flex-end;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 7px;
-    background: #976C3C;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.2s;
 }
 
-.bouton_repondre:hover {
-    background: #543923;
-}
-.pied {
-    margin-top: 60px;
-}
-/* RESPONSIVE TABLETTE */
-@media screen and (max-width: 1024px) {
-
-    .hero_header {
-        padding: 40px 30px;
-    }
-
-    .container {
-        grid-template-columns: 1fr 2fr;
-        padding-left: 30px;
-        padding-right: 30px;
-        gap: 20px;
-    }
-
-    .menu_gauche {
-        padding: 25px 20px;
-    }
-
-    .menu_gauche li {
-        font-size: 0.95rem;
-        padding: 10px;
-    }
-
-    .messagerie {
-        width: 100%;
-    }
-
+/* ---------- Adaptations écran ---------- */
+@media (max-width: 700px) {
+    .intro_messagerie,
+    .aucun_message,
     .message {
-        padding: 18px 20px;
-    }
-
-    .form_reponse {
-        padding: 20px;
-    }
-}
-
-
-/* RESPONSIVE TELEPHONE */
-@media screen and (max-width: 767px) {
-
-    .hero_header {
-        padding: 30px 20px;
-        background-position: center;
-        background-size: cover;
-    }
-
-    .hero_header h1 {
-        font-size: 1.7rem;
-    }
-
-    .hero_header p {
-        font-size: 0.9rem;
-    }
-
-    .container {
-        display: flex;
-        flex-direction: column;
-        padding: 0 15px;
-        gap: 20px;
-    }
-
-    .menu_gauche {
-        margin-top: 20px;
-        max-width: 100%;
-        width: 100%;
-        padding: 20px;
-    }
-
-    .admin_gauche {
-        justify-content: flex-start;
-        align-items: center;
-    }
-
-    .menu_gauche ul {
-        margin-top: 10px;
-    }
-
-    .menu_gauche li {
-        font-size: 0.95rem;
-        padding: 10px;
-    }
-
-    .messagerie {
-        margin-top: 10px;
-        width: 100%;
-    }
-
-    .intro_messagerie {
-        padding: 15px;
-    }
-
-    .intro_messagerie h2 {
-        font-size: 1.4rem;
-    }
-
-    .intro_messagerie p {
-        font-size: 0.9rem;
-        text-align: center;
-    }
-
-    .message {
-        padding: 18px 15px;
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .message_entete {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-    }
-
-    .message_entete h3 {
-        font-size: 1rem;
-    }
-
-    .message h4 {
-        font-size: 0.95rem;
-    }
-
-    .message_apercu {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        line-height: 1.5;
-    }
-
-    .message .bouton_repondre {
-        width: 100%;
+        gap: 4px;
     }
 
     .form_reponse {
-        padding: 15px;
+        padding: 16px;
     }
 
-    .form_reponse textarea {
-        min-height: 110px;
-    }
-
-    .form_reponse button {
-        width: 100%;
-    }
-
-    .pied {
-        margin-top: 30px;
+    .form_reponse .bouton_repondre {
+        align-self: stretch;
     }
 }
