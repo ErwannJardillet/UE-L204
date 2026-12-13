@@ -1,8 +1,8 @@
 <?php
 session_start();
-require __DIR__ . '/../config/connexion_bdd.php';
+require __DIR__ . '/../config/connexion_bdd.php'; /*connexion bdd*/
 // verif administrateur
-if (!isset($_SESSION['identifiant']) || $_SESSION['role'] == "admin") {
+if (!isset($_SESSION['identifiant']) || $_SESSION['role'] == "admin") { /*uniquement clients*/
     header('Location: index.php');
     exit;
 }
@@ -12,14 +12,14 @@ $message = "";
 
 
 try {
-    $requete = $pdo->prepare('SELECT reponse_formulaire.* FROM reponse_formulaire INNER JOIN question_formulaire
+    $requete = $pdo->prepare('SELECT reponse_formulaire.* FROM reponse_formulaire INNER JOIN question_formulaire 
     ON reponse_formulaire.id_question = question_formulaire.id INNER JOIN clients
     ON question_formulaire.id_client = clients.id WHERE clients.identifiant = :identifiant');
     $requete->execute([
         'identifiant' => $_SESSION['identifiant']
     ]);
     $reponses = $requete->fetchAll(PDO::FETCH_ASSOC);
-}
+} /*on recupere les réponses destinées au client en fonction de son identifiant*/
 catch (PDOException $e) {
     $erreurs[] = "Une erreur est survenue.";
 }
@@ -107,7 +107,7 @@ catch (PDOException $e) {
                     <?php if (empty($reponses)) { ?>
                         <p class="aucun_message">Aucune réponse pour le moment.</p>
                     <?php } else { ?>
-                        <?php foreach ($reponses as $reponse) { ?>
+                        <?php foreach ($reponses as $reponse) { /*affiche les messages réponses*/?>
                             <div class="message">
                                 <div class="message_entete">
                                     <h3>Réponse de l'administrateur</h3>
