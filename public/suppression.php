@@ -105,7 +105,7 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
 
                     <?php
                     if ($_SESSION["role"] === "admin"){
-                        echo "<p> Vous ne pouvez pas supprimé le compte administrateur. </p>";
+                        echo "<p> Vous ne pouvez pas supprimer le compte administrateur. </p>";
                     } else { ?>
                     <div>
                         <input type="checkbox" id="confirmation" name="confirmation" value="oui" required></input>
