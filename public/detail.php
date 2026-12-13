@@ -67,7 +67,7 @@ if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifian
         }
     }
     catch (PDOException $e) {
-        $erreurs[] = "Une erreur est survenue lors de l'ajout du logement.";
+        $erreurs[] = "Une erreur est survenue lors de l'envoie du questionnaire.";
     }
 }
 
