@@ -108,36 +108,3 @@
     color: var(--texte-doux);
     font-size: .9375rem;
 }
-
-/* Tablette */
-@media (max-width: 900px) {
-    .atouts {
-        grid-template-columns: 1fr;
-        gap: var(--e3);
-    }
-
-    .atout,
-    .atout:first-child,
-    .atout:last-child {
-        padding: 0;
-    }
-
-    .atout + .atout {
-        border-left: 0;
-        border-top: 1px solid var(--trait);
-        padding-top: var(--e3);
-    }
-}
-
-/* Mobile */
-@media (max-width: 700px) {
-    .hero-texte:before {
-        display: none;
-    }
-
-    .hero {
-        background:
-            linear-gradient(180deg, rgba(var(--fond-rgb), .95) 0%, rgba(var(--fond-rgb), .85) 60%, rgba(var(--fond-rgb), .55) 100%),
-            url("../img/villa-lever-soleil.png") 75% center / cover no-repeat;
-    }
-}

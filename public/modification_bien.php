@@ -15,11 +15,11 @@ if ($_SESSION['role'] != "admin") {
 $requete = $pdo->query("SELECT * FROM logements");
 $biens = $requete->fetchAll();
 
-$id_bien = $_GET['bien'] ?? null;
+$id_bien = $_GET['bien'] ?? '';
 
-$bien = null;
+$bien = '';
 
-if ($id_bien !== null) {
+if ($id_bien !== '') {
     $requete = $pdo->prepare("SELECT * FROM logements WHERE id = :id");
     $requete->execute(['id' => $id_bien]);
     $bien = $requete->fetch();
