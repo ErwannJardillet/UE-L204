@@ -14,7 +14,7 @@ if (!is_numeric($id))
 {
     $erreurs[] = "Erreur, id invalide";
     $id = "";
-}
+} /*Si aucune erreur, on recupère toutes les infos du logement en fonction de son id, et on récupère ensuite les images dans l'ordre*/
 if (empty($erreurs)) {
     try {
         $requete = $pdo->prepare('SELECT * FROM logements WHERE id = :id');
@@ -31,12 +31,12 @@ if (empty($erreurs)) {
 }
 if (isset($_POST['favoris']) && $bien && isset($_SESSION['identifiant'])) {
     try {
-        $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');
+        $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant'); /*on récupère l'id du client*/
         $requete_client->execute(['identifiant' => $_SESSION['identifiant']]);
         $client = $requete_client->fetch();
 
         if ($client) { 
-            $requete_favoris = $pdo->prepare('INSERT INTO favoris (id_client,id_logement) VALUES (:id_client, :id_logement)');
+            $requete_favoris = $pdo->prepare('INSERT INTO favoris (id_client,id_logement) VALUES (:id_client, :id_logement)'); /*insere dans la table favoris l'id du client et celui du logement*/
             $requete_favoris->execute([
                 ':id_client'=> $client['id'],
                 ':id_logement' => $bien['id']
@@ -48,14 +48,14 @@ if (isset($_POST['favoris']) && $bien && isset($_SESSION['identifiant'])) {
     }
     
 }
-
+/*Formulaire de contact*/
 if (isset($_POST['formulaire_question']) && $bien && isset($_SESSION['identifiant'])){
     try{
-        $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');
+        $requete_client = $pdo->prepare('SELECT id FROM clients WHERE identifiant = :identifiant');/*on récupère l'id*/
         $requete_client->execute(['identifiant' => $_SESSION['identifiant']]);
         $client = $requete_client->fetch();
 
-        if($client){
+        if($client){ /*on insère dans la table question_formulaire l'id du client, celui du logement, le sujet et le message*/
             $requete_questionnaire = $pdo->prepare('INSERT INTO question_formulaire (id_client,id_logement,sujet_questionnaire,message_questionnaire) VALUES (:id_client, :id_logement, :sujet_questionnaire, :message_questionnaire)');
             $requete_questionnaire->execute([
                 ':id_client'=> $client['id'],
