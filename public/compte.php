@@ -119,7 +119,7 @@ if (isset($_POST['new_identifiant'])) {
                     <a href="compte.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-circle-plus"></i>Modifier mon compte</li></a>
                     <a href="suppression.php"><li><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
                     <?php if ($_SESSION['role'] == "user") {
-                        echo '<a href="messagerie.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Messagerie</li></a>';
+                        echo '<a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>';
                     }
                     ?>
                 </ul>

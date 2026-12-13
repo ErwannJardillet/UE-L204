@@ -91,7 +91,7 @@ if (isset($_POST['confirmation']) && $_POST['confirmation'] === "oui") {
                     <a href="compte.php"><li><i class="fa-solid fa-circle-plus"></i>Modifier mon compte</li></a>
                     <a href="suppression.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-pen"></i>Supprimer mon compte</li></a>
                     <?php if ($_SESSION['role'] == "user") {
-                        echo '<a href="messagerie.php"><li class="menu_gauche_actuel"><i class="fa-solid fa-users"></i>Messagerie</li></a>';
+                        echo '<a href="messagerie.php"><li><i class="fa-solid fa-users"></i>Messagerie</li></a>';
                     }
                     ?>
                 </ul>
